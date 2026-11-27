@@ -1,0 +1,7 @@
+create table TB_SCREEN_DETAILS
+(
+  screen_id   VARCHAR2(10),
+  screen_name VARCHAR2(100)
+)
+;
+

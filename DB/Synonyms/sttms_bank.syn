@@ -1,0 +1,3 @@
+create or replace synonym STTMS_BANK
+  for STTM_BANK@FCUBS;
+

@@ -1,0 +1,10 @@
+create table TB_EXCEPTION_LOG_PUSH
+(
+  acc_sr_no NUMBER,
+  device_id VARCHAR2(4000),
+  err_obj   VARCHAR2(1000),
+  msg       VARCHAR2(2000),
+  date_time DATE default sysdate
+)
+;
+

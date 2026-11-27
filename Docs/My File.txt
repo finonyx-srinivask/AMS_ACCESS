@@ -1,0 +1,44 @@
+Oracle jet
+scf
+
+BADRIB
+AccessBank@321
+
+
+ALLUS
+AccessBank@4
+
+
+123 - uat  - sms api
+186 - prod - sms api
+
+
+EMAILSEA - Nontransactional
+
+login is nt credentials.
+
+Thin - instance connections
+
+10.1.7.126:5102/AMSDC
+
+10.111.23.152
+oracle/oracle123
+
+j2- without last ten transactions
+
+10.111.30.126:7001 - email ip
+10.111.30.126:6001 - app
+
+SEA- non transactional
+
+1,2 for load balance
+
+TSJ2
+TSJDS2
+
+MAILSEA - Sending
+APISEA - Inserting
+
+NEO life - payment third party
+
+

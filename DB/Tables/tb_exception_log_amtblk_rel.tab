@@ -1,0 +1,7 @@
+CREATE TABLE TB_EXCEPTION_LOG_AMTBLK_REL 
+(error_object VARCHAR2(500),
+ error_msg    VARCHAR2(500),
+ error_date   DATE default SYSDATE,
+ ac_no        VARCHAR2(20),
+ AMOUNT_BLOCK_NO VARCHAR2(35),
+ charge_date  DATE);

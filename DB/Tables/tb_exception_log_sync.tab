@@ -1,0 +1,10 @@
+create table TB_EXCEPTION_LOG_SYNC
+(
+  acc     VARCHAR2(20),
+  mob     VARCHAR2(50),
+  mob_new VARCHAR2(50),
+  msg     VARCHAR2(500),
+  dt      DATE default SYSDATE
+)
+;
+

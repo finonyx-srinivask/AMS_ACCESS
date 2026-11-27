@@ -1,0 +1,23 @@
+create table TB_ROLE_MASTER
+(
+  id                 NUMBER,
+  role_id            VARCHAR2(255 CHAR) not null,
+  auth_stat          VARCHAR2(255 CHAR) not null,
+  authorization_date DATE,
+  authorizer_id      VARCHAR2(40),
+  created_date       DATE,
+  creator_id         VARCHAR2(40),
+  description        VARCHAR2(255 CHAR),
+  mod_no             NUMBER(4) not null,
+  once_auth          VARCHAR2(255 CHAR),
+  record_stat        VARCHAR2(255 CHAR),
+  status             CHAR(1) not null,
+  updated_date       DATE,
+  version_no         NUMBER(4) not null
+)
+;
+create index ID_ROLE_MASTER on TB_ROLE_MASTER (MOD_NO, VERSION_NO, ROLE_ID)
+  nologging;
+alter table TB_ROLE_MASTER
+  add constraint PK_ROLE_MASTER primary key (ROLE_ID, AUTH_STAT);
+

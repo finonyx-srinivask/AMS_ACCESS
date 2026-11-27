@@ -1,0 +1,3 @@
+create or replace synonym ACPKSS_MISC
+  for ACPKS_MISC@FCUBS;
+

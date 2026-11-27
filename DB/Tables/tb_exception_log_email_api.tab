@@ -1,0 +1,10 @@
+create table TB_EXCEPTION_LOG_EMAIL_API
+(
+  acc_sr_no NUMBER,
+  email     VARCHAR2(4000),
+  err_obj   VARCHAR2(4000),
+  msg       VARCHAR2(4000),
+  dt_time   DATE default SYSDATE
+)
+;
+

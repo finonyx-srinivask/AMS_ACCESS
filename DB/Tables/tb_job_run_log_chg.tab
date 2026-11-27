@@ -1,0 +1,9 @@
+create table TB_JOB_RUN_LOG_CHG
+(
+  job_no     VARCHAR2(20) not null,
+  job_id     NUMBER,
+  start_date DATE default SYSDATE,
+  end_date   DATE
+)
+;
+

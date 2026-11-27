@@ -1,0 +1,97 @@
+create table TB_TXN_ETL
+(
+  job_id            NUMBER,
+  module            VARCHAR2(2),
+  trn_ref_no        VARCHAR2(16),
+  ac_entry_sr_no    NUMBER not null,
+  event_sr_no       NUMBER,
+  related_account   VARCHAR2(20),
+  related_customer  VARCHAR2(9),
+  ac_branch         VARCHAR2(3),
+  ac_no             VARCHAR2(20),
+  dr_cr             CHAR(1),
+  trn_brn           VARCHAR2(3),
+  trn_ccy           VARCHAR2(3),
+  trn_amt           NUMBER,
+  trn_code          VARCHAR2(3),
+  amount_tag        VARCHAR2(30),
+  related_reference VARCHAR2(16),
+  event             VARCHAR2(4),
+  instrument        VARCHAR2(16),
+  trn_date          DATE,
+  value_date        DATE,
+  sms_status        VARCHAR2(1) default 'N',
+  email_status      VARCHAR2(1) default 'N',
+  push_status       VARCHAR2(1) default 'N',
+  avail_bal         NUMBER,
+  ledger_bal        NUMBER,
+  narrative         VARCHAR2(1000),
+  in_time           DATE default SYSDATE,
+  flex_time         DATE,
+  in_date           DATE default TRUNC(SYSDATE)
+)
+partition by range (IN_DATE)
+(
+  partition PART_2020OCT03 values less than (TO_DATE(' 2020-10-04 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT04 values less than (TO_DATE(' 2020-10-05 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT05 values less than (TO_DATE(' 2020-10-06 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT06 values less than (TO_DATE(' 2020-10-07 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT07 values less than (TO_DATE(' 2020-10-08 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT08 values less than (TO_DATE(' 2020-10-09 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT09 values less than (TO_DATE(' 2020-10-10 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT10 values less than (TO_DATE(' 2020-10-11 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT11 values less than (TO_DATE(' 2020-10-12 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT12 values less than (TO_DATE(' 2020-10-13 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT13 values less than (TO_DATE(' 2020-10-14 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT14 values less than (TO_DATE(' 2020-10-15 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT15 values less than (TO_DATE(' 2020-10-16 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT16 values less than (TO_DATE(' 2020-10-17 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT17 values less than (TO_DATE(' 2020-10-18 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT18 values less than (TO_DATE(' 2020-10-19 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT19 values less than (TO_DATE(' 2020-10-20 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT20 values less than (TO_DATE(' 2020-10-21 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT21 values less than (TO_DATE(' 2020-10-22 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT22 values less than (TO_DATE(' 2020-10-23 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT23 values less than (TO_DATE(' 2020-10-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT24 values less than (TO_DATE(' 2020-10-25 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT25 values less than (TO_DATE(' 2020-10-26 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT26 values less than (TO_DATE(' 2020-10-27 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT27 values less than (TO_DATE(' 2020-10-28 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT28 values less than (TO_DATE(' 2020-10-29 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT29 values less than (TO_DATE(' 2020-10-30 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT30 values less than (TO_DATE(' 2020-10-31 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT31 values less than (TO_DATE(' 2020-11-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION
+);
+
+alter table TB_TXN_ETL
+  add primary key (AC_ENTRY_SR_NO);
+

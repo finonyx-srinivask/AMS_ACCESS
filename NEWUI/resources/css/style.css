@@ -1,0 +1,28 @@
+/*user   */
+ #backhidden4 {
+display: none;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(90, 90, 90, 0.5);
+  z-index: 9999;
+}
+
+#abcdefg {
+
+min-width:30%;
+height:250px;
+opacity:1;
+top:210px;  
+left:550px;
+right:550px;
+bottom:210px;
+display:none;
+position:fixed;
+layout:fixed;
+border:10px double black;
+background-color: #3177b4;
+overflow:hidden;
+}

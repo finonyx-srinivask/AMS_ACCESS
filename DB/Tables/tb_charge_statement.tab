@@ -1,0 +1,41 @@
+create table TB_CHARGE_STATEMENT
+(
+  media          VARCHAR2(3),
+  alert_category VARCHAR2(3),
+  ac_no          VARCHAR2(20),
+  alert_count    NUMBER,
+  stmt_date      DATE,
+  date_time      DATE default SYSDATE,
+  chg_date       DATE
+)
+partition by range (CHG_DATE)
+(
+  partition PART_2020FEB23 values less than (TO_DATE(' 2020-02-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR23 values less than (TO_DATE(' 2020-03-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR23 values less than (TO_DATE(' 2020-04-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY23 values less than (TO_DATE(' 2020-05-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN23 values less than (TO_DATE(' 2020-06-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL23 values less than (TO_DATE(' 2020-07-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG23 values less than (TO_DATE(' 2020-08-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP23 values less than (TO_DATE(' 2020-09-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT23 values less than (TO_DATE(' 2020-10-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020NOV23 values less than (TO_DATE(' 2020-11-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020DEC23 values less than (TO_DATE(' 2020-12-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2021JAN23 values less than (TO_DATE(' 2021-01-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION
+);
+
+alter table TB_CHARGE_STATEMENT
+  add constraint UK_CHG_STMT unique (MEDIA, ALERT_CATEGORY, AC_NO, STMT_DATE);
+

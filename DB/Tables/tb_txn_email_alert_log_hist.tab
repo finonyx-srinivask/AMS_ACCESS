@@ -1,0 +1,592 @@
+create table TB_TXN_EMAIL_ALERT_LOG_HIST
+(
+  id                 VARCHAR2(16) not null,
+  module             VARCHAR2(2),
+  trn_ref_no         VARCHAR2(16),
+  ac_entry_sr_no     NUMBER,
+  customer_no        VARCHAR2(9),
+  ac_branch          VARCHAR2(3),
+  ac_no              VARCHAR2(20),
+  dr_cr              VARCHAR2(10),
+  avail_bal          NUMBER,
+  ledger_bal         NUMBER,
+  email_id           VARCHAR2(100),
+  trn_brn            VARCHAR2(3),
+  trn_ccy            VARCHAR2(3),
+  trn_amt            NUMBER,
+  trn_code           VARCHAR2(3),
+  narrative          VARCHAR2(4000),
+  instrument         VARCHAR2(16),
+  trn_date           DATE,
+  value_date         DATE,
+  email_status       VARCHAR2(1) default 'R',
+  email_fail_reason  VARCHAR2(1000) default 'Denied By Profile',
+  date_time          DATE default SYSDATE,
+  job_id             NUMBER,
+  retry_count        NUMBER default 0,
+  email_show_balance VARCHAR2(1),
+  email_cr           VARCHAR2(1),
+  email_cr_limit     NUMBER,
+  email_dr           VARCHAR2(1),
+  email_dr_limit     NUMBER,
+  email_acc_mask     VARCHAR2(1),
+  event              VARCHAR2(4),
+  lang_code          VARCHAR2(3),
+  customer_category  VARCHAR2(30),
+  masked_acc_no      VARCHAR2(20),
+  customer_full_name VARCHAR2(320),
+  flex_time          DATE,
+  in_date            DATE default TRUNC(SYSDATE),
+  alert_enabled      CHAR(1),
+  email_enabled      CHAR(1),
+  last10             CHAR(1)
+)
+partition by range (IN_DATE)
+(
+  partition PART_2020FEB05 values less than (TO_DATE(' 2020-02-06 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB06 values less than (TO_DATE(' 2020-02-07 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB07 values less than (TO_DATE(' 2020-02-08 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB08 values less than (TO_DATE(' 2020-02-09 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB09 values less than (TO_DATE(' 2020-02-10 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB10 values less than (TO_DATE(' 2020-02-11 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB11 values less than (TO_DATE(' 2020-02-12 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB12 values less than (TO_DATE(' 2020-02-13 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB13 values less than (TO_DATE(' 2020-02-14 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB14 values less than (TO_DATE(' 2020-02-15 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB15 values less than (TO_DATE(' 2020-02-16 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB16 values less than (TO_DATE(' 2020-02-17 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB17 values less than (TO_DATE(' 2020-02-18 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB18 values less than (TO_DATE(' 2020-02-19 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB19 values less than (TO_DATE(' 2020-02-20 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB20 values less than (TO_DATE(' 2020-02-21 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB21 values less than (TO_DATE(' 2020-02-22 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB22 values less than (TO_DATE(' 2020-02-23 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB23 values less than (TO_DATE(' 2020-02-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB24 values less than (TO_DATE(' 2020-02-25 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB25 values less than (TO_DATE(' 2020-02-26 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB26 values less than (TO_DATE(' 2020-02-27 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB27 values less than (TO_DATE(' 2020-02-28 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB28 values less than (TO_DATE(' 2020-02-29 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020FEB29 values less than (TO_DATE(' 2020-03-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR01 values less than (TO_DATE(' 2020-03-02 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR02 values less than (TO_DATE(' 2020-03-03 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR03 values less than (TO_DATE(' 2020-03-04 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR04 values less than (TO_DATE(' 2020-03-05 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR05 values less than (TO_DATE(' 2020-03-06 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR06 values less than (TO_DATE(' 2020-03-07 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR07 values less than (TO_DATE(' 2020-03-08 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR08 values less than (TO_DATE(' 2020-03-09 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR09 values less than (TO_DATE(' 2020-03-10 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR10 values less than (TO_DATE(' 2020-03-11 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR11 values less than (TO_DATE(' 2020-03-12 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR12 values less than (TO_DATE(' 2020-03-13 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR13 values less than (TO_DATE(' 2020-03-14 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR14 values less than (TO_DATE(' 2020-03-15 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR15 values less than (TO_DATE(' 2020-03-16 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR16 values less than (TO_DATE(' 2020-03-17 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR17 values less than (TO_DATE(' 2020-03-18 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR18 values less than (TO_DATE(' 2020-03-19 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR19 values less than (TO_DATE(' 2020-03-20 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR20 values less than (TO_DATE(' 2020-03-21 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR21 values less than (TO_DATE(' 2020-03-22 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR22 values less than (TO_DATE(' 2020-03-23 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR23 values less than (TO_DATE(' 2020-03-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR24 values less than (TO_DATE(' 2020-03-25 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR25 values less than (TO_DATE(' 2020-03-26 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR26 values less than (TO_DATE(' 2020-03-27 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR27 values less than (TO_DATE(' 2020-03-28 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR28 values less than (TO_DATE(' 2020-03-29 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR29 values less than (TO_DATE(' 2020-03-30 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR30 values less than (TO_DATE(' 2020-03-31 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR31 values less than (TO_DATE(' 2020-04-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR01 values less than (TO_DATE(' 2020-04-02 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR02 values less than (TO_DATE(' 2020-04-03 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR03 values less than (TO_DATE(' 2020-04-04 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR04 values less than (TO_DATE(' 2020-04-05 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR05 values less than (TO_DATE(' 2020-04-06 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR06 values less than (TO_DATE(' 2020-04-07 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR07 values less than (TO_DATE(' 2020-04-08 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR08 values less than (TO_DATE(' 2020-04-09 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR09 values less than (TO_DATE(' 2020-04-10 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR10 values less than (TO_DATE(' 2020-04-11 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR11 values less than (TO_DATE(' 2020-04-12 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR12 values less than (TO_DATE(' 2020-04-13 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR13 values less than (TO_DATE(' 2020-04-14 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR14 values less than (TO_DATE(' 2020-04-15 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR15 values less than (TO_DATE(' 2020-04-16 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR16 values less than (TO_DATE(' 2020-04-17 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR17 values less than (TO_DATE(' 2020-04-18 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR18 values less than (TO_DATE(' 2020-04-19 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR19 values less than (TO_DATE(' 2020-04-20 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR20 values less than (TO_DATE(' 2020-04-21 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR21 values less than (TO_DATE(' 2020-04-22 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR22 values less than (TO_DATE(' 2020-04-23 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR23 values less than (TO_DATE(' 2020-04-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR24 values less than (TO_DATE(' 2020-04-25 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR25 values less than (TO_DATE(' 2020-04-26 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR26 values less than (TO_DATE(' 2020-04-27 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR27 values less than (TO_DATE(' 2020-04-28 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR28 values less than (TO_DATE(' 2020-04-29 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR29 values less than (TO_DATE(' 2020-04-30 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR30 values less than (TO_DATE(' 2020-05-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY01 values less than (TO_DATE(' 2020-05-02 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY02 values less than (TO_DATE(' 2020-05-03 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY03 values less than (TO_DATE(' 2020-05-04 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY04 values less than (TO_DATE(' 2020-05-05 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY05 values less than (TO_DATE(' 2020-05-06 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY06 values less than (TO_DATE(' 2020-05-07 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY07 values less than (TO_DATE(' 2020-05-08 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY08 values less than (TO_DATE(' 2020-05-09 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY09 values less than (TO_DATE(' 2020-05-10 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY10 values less than (TO_DATE(' 2020-05-11 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY11 values less than (TO_DATE(' 2020-05-12 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY12 values less than (TO_DATE(' 2020-05-13 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY13 values less than (TO_DATE(' 2020-05-14 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY14 values less than (TO_DATE(' 2020-05-15 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY15 values less than (TO_DATE(' 2020-05-16 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY16 values less than (TO_DATE(' 2020-05-17 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY17 values less than (TO_DATE(' 2020-05-18 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY18 values less than (TO_DATE(' 2020-05-19 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY19 values less than (TO_DATE(' 2020-05-20 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY20 values less than (TO_DATE(' 2020-05-21 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY21 values less than (TO_DATE(' 2020-05-22 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY22 values less than (TO_DATE(' 2020-05-23 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY23 values less than (TO_DATE(' 2020-05-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY24 values less than (TO_DATE(' 2020-05-25 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY25 values less than (TO_DATE(' 2020-05-26 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY26 values less than (TO_DATE(' 2020-05-27 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY27 values less than (TO_DATE(' 2020-05-28 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY28 values less than (TO_DATE(' 2020-05-29 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY29 values less than (TO_DATE(' 2020-05-30 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY30 values less than (TO_DATE(' 2020-05-31 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY31 values less than (TO_DATE(' 2020-06-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN01 values less than (TO_DATE(' 2020-06-02 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN02 values less than (TO_DATE(' 2020-06-03 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN03 values less than (TO_DATE(' 2020-06-04 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN04 values less than (TO_DATE(' 2020-06-05 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN05 values less than (TO_DATE(' 2020-06-06 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN06 values less than (TO_DATE(' 2020-06-07 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN07 values less than (TO_DATE(' 2020-06-08 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN08 values less than (TO_DATE(' 2020-06-09 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN09 values less than (TO_DATE(' 2020-06-10 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN10 values less than (TO_DATE(' 2020-06-11 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN11 values less than (TO_DATE(' 2020-06-12 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN12 values less than (TO_DATE(' 2020-06-13 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN13 values less than (TO_DATE(' 2020-06-14 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN14 values less than (TO_DATE(' 2020-06-15 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN15 values less than (TO_DATE(' 2020-06-16 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN16 values less than (TO_DATE(' 2020-06-17 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN17 values less than (TO_DATE(' 2020-06-18 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN18 values less than (TO_DATE(' 2020-06-19 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN19 values less than (TO_DATE(' 2020-06-20 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN20 values less than (TO_DATE(' 2020-06-21 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN21 values less than (TO_DATE(' 2020-06-22 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN22 values less than (TO_DATE(' 2020-06-23 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN23 values less than (TO_DATE(' 2020-06-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN24 values less than (TO_DATE(' 2020-06-25 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN25 values less than (TO_DATE(' 2020-06-26 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN26 values less than (TO_DATE(' 2020-06-27 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN27 values less than (TO_DATE(' 2020-06-28 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN28 values less than (TO_DATE(' 2020-06-29 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN29 values less than (TO_DATE(' 2020-06-30 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN30 values less than (TO_DATE(' 2020-07-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL01 values less than (TO_DATE(' 2020-07-02 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL02 values less than (TO_DATE(' 2020-07-03 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL03 values less than (TO_DATE(' 2020-07-04 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL04 values less than (TO_DATE(' 2020-07-05 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL05 values less than (TO_DATE(' 2020-07-06 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL06 values less than (TO_DATE(' 2020-07-07 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL07 values less than (TO_DATE(' 2020-07-08 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL08 values less than (TO_DATE(' 2020-07-09 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL09 values less than (TO_DATE(' 2020-07-10 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL10 values less than (TO_DATE(' 2020-07-11 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL11 values less than (TO_DATE(' 2020-07-12 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL12 values less than (TO_DATE(' 2020-07-13 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL13 values less than (TO_DATE(' 2020-07-14 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL14 values less than (TO_DATE(' 2020-07-15 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL15 values less than (TO_DATE(' 2020-07-16 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL16 values less than (TO_DATE(' 2020-07-17 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL17 values less than (TO_DATE(' 2020-07-18 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL18 values less than (TO_DATE(' 2020-07-19 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL19 values less than (TO_DATE(' 2020-07-20 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL20 values less than (TO_DATE(' 2020-07-21 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL21 values less than (TO_DATE(' 2020-07-22 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL22 values less than (TO_DATE(' 2020-07-23 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL23 values less than (TO_DATE(' 2020-07-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL24 values less than (TO_DATE(' 2020-07-25 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL25 values less than (TO_DATE(' 2020-07-26 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL26 values less than (TO_DATE(' 2020-07-27 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL27 values less than (TO_DATE(' 2020-07-28 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL28 values less than (TO_DATE(' 2020-07-29 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL29 values less than (TO_DATE(' 2020-07-30 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL30 values less than (TO_DATE(' 2020-07-31 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL31 values less than (TO_DATE(' 2020-08-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG01 values less than (TO_DATE(' 2020-08-02 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG02 values less than (TO_DATE(' 2020-08-03 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG03 values less than (TO_DATE(' 2020-08-04 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG04 values less than (TO_DATE(' 2020-08-05 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG05 values less than (TO_DATE(' 2020-08-06 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG06 values less than (TO_DATE(' 2020-08-07 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG07 values less than (TO_DATE(' 2020-08-08 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG08 values less than (TO_DATE(' 2020-08-09 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG09 values less than (TO_DATE(' 2020-08-10 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG10 values less than (TO_DATE(' 2020-08-11 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG11 values less than (TO_DATE(' 2020-08-12 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG12 values less than (TO_DATE(' 2020-08-13 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG13 values less than (TO_DATE(' 2020-08-14 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG14 values less than (TO_DATE(' 2020-08-15 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG15 values less than (TO_DATE(' 2020-08-16 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG16 values less than (TO_DATE(' 2020-08-17 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG17 values less than (TO_DATE(' 2020-08-18 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG18 values less than (TO_DATE(' 2020-08-19 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG19 values less than (TO_DATE(' 2020-08-20 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG20 values less than (TO_DATE(' 2020-08-21 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG21 values less than (TO_DATE(' 2020-08-22 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG22 values less than (TO_DATE(' 2020-08-23 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG23 values less than (TO_DATE(' 2020-08-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG24 values less than (TO_DATE(' 2020-08-25 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG25 values less than (TO_DATE(' 2020-08-26 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG26 values less than (TO_DATE(' 2020-08-27 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG27 values less than (TO_DATE(' 2020-08-28 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG28 values less than (TO_DATE(' 2020-08-29 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG29 values less than (TO_DATE(' 2020-08-30 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG30 values less than (TO_DATE(' 2020-08-31 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG31 values less than (TO_DATE(' 2020-09-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP01 values less than (TO_DATE(' 2020-09-02 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP02 values less than (TO_DATE(' 2020-09-03 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP03 values less than (TO_DATE(' 2020-09-04 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP04 values less than (TO_DATE(' 2020-09-05 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP05 values less than (TO_DATE(' 2020-09-06 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP06 values less than (TO_DATE(' 2020-09-07 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP07 values less than (TO_DATE(' 2020-09-08 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP08 values less than (TO_DATE(' 2020-09-09 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP09 values less than (TO_DATE(' 2020-09-10 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP10 values less than (TO_DATE(' 2020-09-11 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP11 values less than (TO_DATE(' 2020-09-12 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP12 values less than (TO_DATE(' 2020-09-13 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP13 values less than (TO_DATE(' 2020-09-14 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP14 values less than (TO_DATE(' 2020-09-15 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP15 values less than (TO_DATE(' 2020-09-16 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP16 values less than (TO_DATE(' 2020-09-17 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP17 values less than (TO_DATE(' 2020-09-18 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP18 values less than (TO_DATE(' 2020-09-19 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP19 values less than (TO_DATE(' 2020-09-20 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP20 values less than (TO_DATE(' 2020-09-21 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP21 values less than (TO_DATE(' 2020-09-22 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP22 values less than (TO_DATE(' 2020-09-23 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP23 values less than (TO_DATE(' 2020-09-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP24 values less than (TO_DATE(' 2020-09-25 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP25 values less than (TO_DATE(' 2020-09-26 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP26 values less than (TO_DATE(' 2020-09-27 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP27 values less than (TO_DATE(' 2020-09-28 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP28 values less than (TO_DATE(' 2020-09-29 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP29 values less than (TO_DATE(' 2020-09-30 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP30 values less than (TO_DATE(' 2020-10-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT01 values less than (TO_DATE(' 2020-10-02 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT02 values less than (TO_DATE(' 2020-10-03 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT03 values less than (TO_DATE(' 2020-10-04 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT04 values less than (TO_DATE(' 2020-10-05 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT05 values less than (TO_DATE(' 2020-10-06 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT06 values less than (TO_DATE(' 2020-10-07 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT07 values less than (TO_DATE(' 2020-10-08 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT08 values less than (TO_DATE(' 2020-10-09 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT09 values less than (TO_DATE(' 2020-10-10 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT10 values less than (TO_DATE(' 2020-10-11 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT11 values less than (TO_DATE(' 2020-10-12 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT12 values less than (TO_DATE(' 2020-10-13 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT13 values less than (TO_DATE(' 2020-10-14 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT14 values less than (TO_DATE(' 2020-10-15 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT15 values less than (TO_DATE(' 2020-10-16 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT16 values less than (TO_DATE(' 2020-10-17 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT17 values less than (TO_DATE(' 2020-10-18 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT18 values less than (TO_DATE(' 2020-10-19 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT19 values less than (TO_DATE(' 2020-10-20 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT20 values less than (TO_DATE(' 2020-10-21 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT21 values less than (TO_DATE(' 2020-10-22 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT22 values less than (TO_DATE(' 2020-10-23 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT23 values less than (TO_DATE(' 2020-10-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT24 values less than (TO_DATE(' 2020-10-25 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT25 values less than (TO_DATE(' 2020-10-26 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT26 values less than (TO_DATE(' 2020-10-27 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT27 values less than (TO_DATE(' 2020-10-28 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT28 values less than (TO_DATE(' 2020-10-29 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT29 values less than (TO_DATE(' 2020-10-30 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT30 values less than (TO_DATE(' 2020-10-31 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT31 values less than (TO_DATE(' 2020-11-01 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION
+);
+
+alter table TB_TXN_EMAIL_ALERT_LOG_HIST
+  add primary key (ID);
+alter table TB_TXN_EMAIL_ALERT_LOG_HIST
+  add unique (AC_ENTRY_SR_NO, EMAIL_ID);
+

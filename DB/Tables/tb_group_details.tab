@@ -1,0 +1,11 @@
+create table TB_GROUP_DETAILS
+(
+  group_id       NUMBER,
+  customer_no    VARCHAR2(10),
+  customer_name  VARCHAR2(200),
+  version_mod_no VARCHAR2(4),
+  prospect_name  VARCHAR2(255 CHAR),
+  prospect_no    VARCHAR2(255 CHAR)
+)
+;
+

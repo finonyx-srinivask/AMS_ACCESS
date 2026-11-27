@@ -1,0 +1,3 @@
+create or replace synonym STTMS_CUST_PERSONAL
+  for STTM_CUST_PERSONAL@FCUBS;
+

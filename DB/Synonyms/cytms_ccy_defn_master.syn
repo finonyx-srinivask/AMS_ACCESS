@@ -1,0 +1,3 @@
+create or replace synonym CYTMS_CCY_DEFN_MASTER
+  for CYTM_CCY_DEFN@FCUBS;
+

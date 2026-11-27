@@ -1,0 +1,26 @@
+create table TB_PROSPECT_DETAILS
+(
+  custno            VARCHAR2(15),
+  email             VARCHAR2(255),
+  mobile            VARCHAR2(105),
+  name              VARCHAR2(105),
+  maker_id          VARCHAR2(20),
+  checker_id        VARCHAR2(20),
+  version_no        NUMBER(4),
+  mod_no            NUMBER(4),
+  auth_stat         VARCHAR2(1),
+  record_stat       VARCHAR2(1),
+  once_auth         VARCHAR2(1),
+  maker_dt_stamp    DATE,
+  checker_dt_stamp  DATE,
+  remarks           VARCHAR2(500),
+  source            VARCHAR2(100),
+  id                NUMBER,
+  address           VARCHAR2(255 CHAR),
+  rm_name           VARCHAR2(255),
+  rm_mobile         VARCHAR2(20),
+  rm_email          VARCHAR2(255),
+  next_contact_date DATE
+)
+;
+

@@ -1,0 +1,72 @@
+create table TB_CHARGE_POST
+(
+  id                 NUMBER,
+  media              VARCHAR2(3),
+  alert_category     VARCHAR2(3),
+  cust_no            VARCHAR2(9),
+  ac_no              VARCHAR2(16),
+  ac_branch          VARCHAR2(3),
+  charge_class       VARCHAR2(10),
+  ac_ccy             VARCHAR2(3),
+  charge_type        CHAR(1),
+  alert_count        NUMBER,
+  free_notifications NUMBER,
+  slab_val1          NUMBER,
+  slab_chg1          NUMBER,
+  slab_val2          NUMBER,
+  slab_chg2          NUMBER,
+  slab_val3          NUMBER,
+  slab_chg3          NUMBER,
+  slab_val4          NUMBER,
+  slab_chg4          NUMBER,
+  slab_val5          NUMBER,
+  slab_chg5          NUMBER,
+  charge_date        DATE,
+  posted_date        DATE,
+  charge_frequency   CHAR(1),
+  fee_or_count       CHAR(1),
+  total_charge       NUMBER,
+  collected_amount   NUMBER,
+  balance_amount     NUMBER,
+  waived_amount      NUMBER,
+  trn_ref_no         VARCHAR2(20),
+  err_code           VARCHAR2(100),
+  err_msg            VARCHAR2(1000),
+  date_time          DATE default SYSDATE,
+  posting_status     CHAR(1) default 'N',
+  job_id             NUMBER,
+  account_class      VARCHAR2(6),
+  job_no             NUMBER
+)
+partition by range (CHARGE_DATE)
+(
+  partition PART_2020FEB23 values less than (TO_DATE(' 2020-02-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAR23 values less than (TO_DATE(' 2020-03-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020APR23 values less than (TO_DATE(' 2020-04-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020MAY23 values less than (TO_DATE(' 2020-05-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUN23 values less than (TO_DATE(' 2020-06-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020JUL23 values less than (TO_DATE(' 2020-07-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020AUG23 values less than (TO_DATE(' 2020-08-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020SEP23 values less than (TO_DATE(' 2020-09-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020OCT23 values less than (TO_DATE(' 2020-10-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020NOV23 values less than (TO_DATE(' 2020-11-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2020DEC23 values less than (TO_DATE(' 2020-12-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION,
+  partition PART_2021JAN23 values less than (TO_DATE(' 2021-01-24 00:00:00', 'SYYYY-MM-DD HH24:MI:SS', 'NLS_CALENDAR=GREGORIAN'))
+    tablespace MIGRATION
+);
+
+alter table TB_CHARGE_POST
+  add constraint UK_CHG_POST unique (MEDIA, ALERT_CATEGORY, AC_NO, CHARGE_DATE);
+
+ALTER TABLE TB_CHARGE_POST ADD(AMOUNT_BLOCK_NO VARCHAR2(35 CHAR),BLOCKED_AMT NUMBER);

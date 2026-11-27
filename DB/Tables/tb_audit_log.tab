@@ -1,0 +1,11 @@
+create table TB_AUDIT_LOG
+(
+  id           NUMBER not null,
+  action       VARCHAR2(255 CHAR),
+  datestamp    TIMESTAMP(6),
+  screen       VARCHAR2(255 CHAR),
+  userid       VARCHAR2(255 CHAR),
+  request_data VARCHAR2(4000)
+)
+;
+

@@ -1,0 +1,9 @@
+create table TB_JOB_RUN_LOG
+(
+  job_id        NUMBER,
+  job_name      VARCHAR2(100),
+  start_time    DATE,
+  end_time      DATE,
+  no_of_records NUMBER
+)
+;

@@ -1,0 +1,9 @@
+create table TB_MESSAGE_GROUP
+(
+  tbl_id      VARCHAR2(10),
+  tbl_name    VARCHAR2(100),
+  description VARCHAR2(100),
+  type        CHAR(1)
+)
+;
+

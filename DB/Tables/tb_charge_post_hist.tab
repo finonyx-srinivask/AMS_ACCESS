@@ -1,0 +1,41 @@
+create table TB_CHARGE_POST_HIST
+(
+  id                 NUMBER,
+  media              VARCHAR2(3),
+  alert_category     VARCHAR2(3),
+  cust_no            VARCHAR2(9),
+  ac_no              VARCHAR2(16),
+  ac_branch          VARCHAR2(3),
+  charge_class       VARCHAR2(10),
+  ac_ccy             VARCHAR2(3),
+  charge_type        CHAR(1),
+  alert_count        NUMBER,
+  free_notifications NUMBER,
+  slab_val1          NUMBER,
+  slab_chg1          NUMBER,
+  slab_val2          NUMBER,
+  slab_chg2          NUMBER,
+  slab_val3          NUMBER,
+  slab_chg3          NUMBER,
+  slab_val4          NUMBER,
+  slab_chg4          NUMBER,
+  slab_val5          NUMBER,
+  slab_chg5          NUMBER,
+  charge_date        DATE,
+  posted_date        DATE,
+  charge_frequency   CHAR(1),
+  fee_or_count       CHAR(1),
+  total_charge       NUMBER,
+  collected_amount   NUMBER,
+  balance_amount     NUMBER,
+  waived_amount      NUMBER,
+  trn_ref_no         VARCHAR2(20),
+  err_code           VARCHAR2(100),
+  err_msg            VARCHAR2(1000),
+  date_time          DATE,
+  posting_status     CHAR(1),
+  in_time            DATE default SYSDATE
+)
+;
+
+ALTER TABLE TB_CHARGE_POST_HIST ADD(AMOUNT_BLOCK_NO VARCHAR2(35 CHAR),BLOCKED_AMT NUMBER);

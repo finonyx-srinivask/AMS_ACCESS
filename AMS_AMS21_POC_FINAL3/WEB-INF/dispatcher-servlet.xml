@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xmlns:context="http://www.springframework.org/schema/context" xmlns:util="http://www.springframework.org/schema/util" 
+xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns:tx="http://www.springframework.org/schema/tx" 
+xsi:schemaLocation="http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-4.0.xsd
+  
+http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+  
+http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-4.0.xsd
+  
+http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-4.0.xsd
+
+http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-4.0.xsd">
+	<!--
+ <context:component-scan base-package="com.candidjava.springmvc.controller" /> 
+	-->
+	<context:component-scan base-package="com.finonyx.ams.ChangePassword.Controller"/>
+<context:component-scan base-package="com.finonyx.ams.GroupMaintenance.controller"/>
+
+	<context:component-scan base-package="com.finonyx.ams.Loginout"/>
+	<context:component-scan base-package="com.finonyx.ams.PropertyList"/>
+<context:component-scan base-package="com.finonyx.ams.stats.controller"/>
+
+	<context:component-scan base-package="com.finonyx.ams.User.controller"/>
+
+		<context:component-scan base-package="com.finonyx.ams.AuditScreen"/>
+		<context:component-scan base-package="com.finonyx.ams.others.db"/>
+	
+	<context:component-scan base-package="com.finonyx.ams.MessageMaintenance.controller"/>
+		<context:component-scan base-package="com.finonyx.ams.CustomerMaintenance.controller"/>
+		<context:component-scan base-package="com.finonyx.ams.Promotions.controller"/>
+		<context:component-scan base-package="com.finonyx.ams.Role.Controller"/>
+		<context:component-scan base-package="com.finonyx.ams.jobs.controller"/>
+		<context:component-scan base-package="com.finonyx.ams.emailsms"/>
+		
+		<context:component-scan base-package="com.finonyx.ams.emailsms"/>
+		
+		<context:component-scan base-package="com.finonyx.ams.TerminatesessinController"/>
+		
+		<context:component-scan base-package="com.finonyx.ams.NonCustomer.Controller"/>
+		
+		<context:component-scan base-package="com.finonyx.ams.Uploads.controller"/>
+		<context:component-scan base-package="com.finonyx.ams.charge.controller"/>
+		<context:component-scan base-package="com.finonyx.ams.payment.controller"/>
+		
+	
+	<mvc:annotation-driven/>
+	<!--
+ <context:property-placeholder location="classpath:database.properties" /> 
+	-->
+	<context:property-placeholder location="classpath:valid.properties"/>
+	<context:property-placeholder location="classpath:log4j.properties"/>
+	<mvc:resources mapping="/resources/images/**" location="/resources/images/"/>
+	<mvc:resources mapping="/resources/css/**" location="/resources/css/"/>
+	<mvc:resources mapping="/resources/js/**" location="/resources/js/"/>
+	<mvc:resources mapping="/resources/less/**" location="/resources/less/" />
+	<mvc:resources mapping="/images/**" location="/images/" />
+	<mvc:resources mapping="/css/**" location="/css/" />
+	<mvc:resources mapping="/js/**" location="/js/" />
+	<mvc:resources mapping="/fonts/**" location="/fonts/" />
+	<!-- INTERCEPTOR -->
+	<!-- ENDS -->
+	<!-- Hibernate configration starts  -->
+	<bean id="dataSource111" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+		<property name="driverClassName" value="${database.driver}"/>
+		<property name="url" value="${database.url}"/>
+		<property name="username" value="${database.user}"/>
+		<property name="password" value="${database.password}"/>
+	</bean>
+	<bean id="simpleJdbcCall" class="org.springframework.jdbc.core.simple.SimpleJdbcCall">
+		<constructor-arg name="dataSource" ref="dataSource111"/>
+	</bean>
+	<bean id="sessionFactory" class="org.springframework.orm.hibernate4.LocalSessionFactoryBean">
+		<property name="dataSource" ref="dataSource111"/>
+		<property name="annotatedClasses">
+			<list>
+			
+			<value>com.finonyx.ams.AuditScreen.Entity.AMStb_USER_AUDITLOG</value>
+			
+			
+			<value>com.finonyx.ams.CustomerMaintenance.Dto.CustomerAccAlertsError</value>
+	<value>com.finonyx.ams.CustomerMaintenance.Dto.CustomerAccAlerts</value>
+	<value>com.finonyx.ams.CustomerMaintenance.Dto.Trncode_map</value>
+	<value>com.finonyx.ams.CustomerMaintenance.Dto.SMSCustomer</value>
+	<value>com.finonyx.ams.CustomerMaintenance.Dto.Sms_Cust_Account</value>
+	<value>com.finonyx.ams.CustomerMaintenance.Dto.Sms_Language</value>
+	<value>com.finonyx.ams.CustomerMaintenance.Dto.Sms_Operation_Codes</value>
+	<value>com.finonyx.ams.CustomerMaintenance.Dto.sms_custacc_alerts_hist</value>
+	<value>com.finonyx.ams.CustomerMaintenance.Dto.sms_trncode_map_hist</value>
+		
+	<value>com.finonyx.ams.GroupMaintenance.entity.GroupCustomers</value>
+	<value>com.finonyx.ams.GroupMaintenance.entity.Group</value>
+	<value>com.finonyx.ams.GroupMaintenance.entity.GroupHist</value>
+	<value>com.finonyx.ams.GroupMaintenance.entity.GroupCustHist</value>
+	<value>com.finonyx.ams.GroupMaintenance.entity.GroupCustomersError</value>
+	
+	<value>com.finonyx.ams.jobs.entity.Ams_cust_dtls</value>
+	<!-- <value>com.finonyx.ams.jobs.entity.amsvw_customer_info</value> -->
+	<value>com.finonyx.ams.jobs.entity.Amstb_upload_details</value>
+	<value>com.finonyx.ams.jobs.entity.amsvw_customer_accnt_dtls</value>
+	<value>com.finonyx.ams.jobs.entity.Cstbs_addl_text</value>
+	<value>com.finonyx.ams.jobs.entity.Fttbs_contract_master</value>
+	<value>com.finonyx.ams.jobs.entity.Sms_alert_log</value>
+	<value>com.finonyx.ams.jobs.entity.Sms_alertmsg_maint</value>
+	<value>com.finonyx.ams.jobs.entity.Sms_customer_promotions</value>
+	<value>com.finonyx.ams.jobs.entity.Sms_job_status</value>
+	<value>com.finonyx.ams.jobs.entity.Sms_param</value>
+	 <value>com.finonyx.ams.jobs.entity.Sttms_customer</value>
+	 <value>com.finonyx.ams.User.entity.HomeBranch</value>
+	
+	<value>com.finonyx.ams.Loginout.Entity.AMS_USER_LOGINS</value>
+	
+		<value>com.finonyx.ams.MessageMaintenance.Dto.Sms_msg_tables</value>
+	<value>com.finonyx.ams.MessageMaintenance.Dto.MessageAlertMaintenance</value>
+	<value>com.finonyx.ams.MessageMaintenance.Dto.MessageAlertMaintenanceHist</value>
+		
+		<value>com.finonyx.ams.Promotions.Dto.GroupClass</value>
+	<value>com.finonyx.ams.Promotions.Dto.Sms_Customer_Promotions</value>
+	<value>com.finonyx.ams.Promotions.Dto.Sms_Branch</value>
+	<value>com.finonyx.ams.Promotions.Dto.Sms_Customer_Promotions_Hist</value>
+	
+	<value>com.finonyx.ams.PropertyList.entity.Sms_Param</value>
+	
+		<value>com.finonyx.ams.Role.DTO.Role</value>
+	<value>com.finonyx.ams.Role.DTO.Permission</value>
+
+	<value>com.finonyx.ams.Role.DTO.COTB_HISTORY</value>
+	
+	<value>com.finonyx.ams.Role.DTO.Permission_History</value>
+	
+	<value>com.finonyx.ams.ScreenID.entity.screenID</value>
+	
+	<value>com.finonyx.ams.stats.entity.Stats</value>
+			
+	<value>com.finonyx.ams.User.entity.Password_hist</value>
+	<value>com.finonyx.ams.User.entity.User_details_hist</value>
+	<value>com.finonyx.ams.User.entity.User_details</value>
+	<value>com.finonyx.ams.NonCustomer.Dto.Amstb_Non_Cust_Dtls</value>
+	<value>com.finonyx.ams.NonCustomer.Dto.Amstb_Non_Cust_Dtls_Hist</value>
+
+<value>com.finonyx.ams.NonCustomer.Dto.Amstb_Non_Cust_DtlsError</value>
+
+<value>com.finonyx.ams.charge.entity.Charge_Hist</value>
+<value>com.finonyx.ams.charge.entity.Charge</value>
+<value>com.finonyx.ams.charge.entity.CurrencyDetails</value>
+<value>com.finonyx.ams.payment.entity.Payment_Upload</value>
+<value>com.finonyx.ams.payment.entity.Payment_Upload_Master</value>
+			</list>
+		</property>
+		<property name="hibernateProperties">
+			<props>
+				<prop key="hibernate.dialect">${hibernate.dialect}</prop>
+				<prop key="hibernate.show_sql">true</prop>
+				<prop key="hibernate.hbm2ddl.auto">update</prop>
+			</props>
+		</property>
+	</bean>
+	<bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+		<property name="dataSource" ref="dataSource111"/>
+	</bean>
+	<tx:annotation-driven/>
+	<bean id="transactionManager" class="org.springframework.orm.hibernate4.HibernateTransactionManager">
+		<property name="sessionFactory" ref="sessionFactory"/>
+	</bean>
+	<!-- Hibernate configaraation ends  -->
+	<bean id="persistenceExceptionTranslationPostProcessor" class="org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor"/>
+	<bean id="jspViewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+		<property name="viewClass" value="org.springframework.web.servlet.view.JstlView"/>
+		<property name="prefix" value="/WEB-INF/pages/"/>
+		<property name="suffix" value=".jsp"/>
+	</bean>
+	
+	
+	
+	<bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
+		<property name="host" value="10.170.8.22" />
+		<property name="port" value="25" />
+		<property name="username" value="welcome1*" />
+		<property name="password" value="password1*" />
+		<property name="javaMailProperties">
+			<props>
+				<prop key="mail.transport.protocol">smtp</prop>
+				<prop key="mail.smtp.auth">true</prop>
+				<prop key="mail.smtp.starttls.enable">true</prop>
+			</props>
+		</property>
+	</bean>
+
+<bean id="terminate" class="com.finonyx.ams.TerminatesessionDao.Terminate_session_Dao"/>
+	
+<bean class="org.springframework.web.multipart.commons.CommonsMultipartResolver" id="multipartResolver"/>
+</beans>

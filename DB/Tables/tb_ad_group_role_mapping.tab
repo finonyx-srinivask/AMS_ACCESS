@@ -1,0 +1,9 @@
+create table TB_AD_GROUP_ROLE_MAPPING
+(
+  group_id VARCHAR2(50) not null,
+  role_id  VARCHAR2(50) not null
+)
+;
+alter table TB_AD_GROUP_ROLE_MAPPING
+  add constraint CONSTRAINT_NAME primary key (GROUP_ID, ROLE_ID);
+

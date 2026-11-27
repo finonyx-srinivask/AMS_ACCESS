@@ -1,0 +1,71 @@
+create table TB_TXN_PUSH_ALERT_LOG
+(
+  id                 VARCHAR2(16) not null,
+  module             VARCHAR2(2),
+  trn_ref_no         VARCHAR2(16),
+  ac_entry_sr_no     NUMBER,
+  customer_no        VARCHAR2(9),
+  ac_branch          VARCHAR2(3),
+  ac_no              VARCHAR2(20),
+  dr_cr              CHAR(1),
+  avail_bal          NUMBER,
+  ledger_bal         NUMBER,
+  device_id          VARCHAR2(4000),
+  trn_brn            VARCHAR2(3),
+  trn_ccy            VARCHAR2(3),
+  trn_amt            NUMBER,
+  trn_code           VARCHAR2(3),
+  narrative          VARCHAR2(4000),
+  instrument         VARCHAR2(16),
+  trn_date           DATE,
+  value_date         DATE,
+  push_status        VARCHAR2(1) default 'N',
+  push_fail_reason   VARCHAR2(1000),
+  date_time          DATE default SYSDATE,
+  job_id             CHAR(2),
+  retry_count        NUMBER default 0,
+  push_show_balance  VARCHAR2(1),
+  push_cr            VARCHAR2(1),
+  push_cr_limit      NUMBER,
+  push_dr            VARCHAR2(1),
+  push_dr_limit      NUMBER,
+  push_acc_mask      VARCHAR2(1),
+  push_msg           VARCHAR2(4000),
+  event              VARCHAR2(4),
+  lang_code          VARCHAR2(3),
+  customer_category  VARCHAR2(30),
+  masked_acc_no      VARCHAR2(20),
+  customer_full_name VARCHAR2(320),
+  flex_time          DATE
+)
+partition by list (JOB_ID)
+(
+  partition PART_1 values ('1')
+    tablespace MIGRATION,
+  partition PART_2 values ('2')
+    tablespace MIGRATION,
+  partition PART_3 values ('3')
+    tablespace MIGRATION,
+  partition PART_4 values ('4')
+    tablespace MIGRATION,
+  partition PART_5 values ('5')
+    tablespace MIGRATION,
+  partition PART_6 values ('6')
+    tablespace MIGRATION,
+  partition PART_7 values ('7')
+    tablespace MIGRATION,
+  partition PART_8 values ('8')
+    tablespace MIGRATION,
+  partition PART_9 values ('9')
+    tablespace MIGRATION,
+  partition PART_10 values ('10')
+    tablespace MIGRATION,
+  partition PART_DEFAULT values (DEFAULT)
+    tablespace MIGRATION
+);
+
+alter table TB_TXN_PUSH_ALERT_LOG
+  add primary key (ID);
+alter table TB_TXN_PUSH_ALERT_LOG
+  add unique (AC_ENTRY_SR_NO, DEVICE_ID);
+

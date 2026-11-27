@@ -1,0 +1,8 @@
+create sequence SQ_CHG_POST_JOB_ID
+minvalue 1
+maxvalue 40
+start with 40
+increment by 1
+cache 39
+cycle;
+

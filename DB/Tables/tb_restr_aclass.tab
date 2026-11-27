@@ -1,0 +1,7 @@
+create table TB_RESTR_ACLASS
+(
+  account_class VARCHAR2(10),
+  aclass_desc   VARCHAR2(150)
+)
+;
+

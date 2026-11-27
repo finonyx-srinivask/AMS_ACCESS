@@ -1,0 +1,8 @@
+create table TB_EVENT
+(
+  oper_id VARCHAR2(6) not null,
+  descr   VARCHAR2(100),
+  type    VARCHAR2(1)
+)
+;
+

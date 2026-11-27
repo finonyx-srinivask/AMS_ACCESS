@@ -1,0 +1,19 @@
+create table TB_GROUP_MASTER
+(
+  group_id        NUMBER,
+  group_name      VARCHAR2(50),
+  maker_id        VARCHAR2(30),
+  maker_dt_stmp   DATE,
+  checker_id      VARCHAR2(30),
+  checker_dt_stmp DATE,
+  updated_date    TIMESTAMP(6),
+  auth_stat       VARCHAR2(1),
+  record_stat     VARCHAR2(1),
+  version_no      NUMBER(4),
+  mod_no          NUMBER(4),
+  once_auth       CHAR(1),
+  source          VARCHAR2(100),
+  group_type      VARCHAR2(255 CHAR)
+)
+;
+

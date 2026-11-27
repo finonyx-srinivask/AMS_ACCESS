@@ -1,0 +1,8 @@
+create table TB_RESTR_TRN_CODE
+(
+  trn_code VARCHAR2(3) not null
+)
+;
+alter table TB_RESTR_TRN_CODE
+  add primary key (TRN_CODE);
+

@@ -1,0 +1,11 @@
+create table TB_EXCEPTION_LOG_CHARGE
+(
+  error_object VARCHAR2(500),
+  error_msg    VARCHAR2(500),
+  error_date   DATE default SYSDATE,
+  ac_no        VARCHAR2(20),
+  id           NUMBER,
+  charge_date  DATE
+)
+;
+

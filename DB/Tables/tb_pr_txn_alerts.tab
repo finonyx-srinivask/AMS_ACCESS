@@ -1,0 +1,7 @@
+create table TB_PR_TXN_ALERTS
+(
+  last_ac_entry_sr_no NUMBER,
+  min_ac_entry_sr_no  NUMBER
+)
+;
+

@@ -1,0 +1,10 @@
+create table TB_EXCEPTION_LOG
+(
+  error_cod    VARCHAR2(500),
+  process      VARCHAR2(500),
+  error_msg    VARCHAR2(500),
+  error_object VARCHAR2(500),
+  error_date   TIMESTAMP(6)
+)
+;
+

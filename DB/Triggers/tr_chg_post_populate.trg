@@ -1,0 +1,71 @@
+CREATE OR REPLACE TRIGGER TR_CHG_POST_POPULATE
+  BEFORE INSERT ON TB_CHARGE_POST
+  FOR EACH ROW
+DECLARE
+  L_CUST_NO       VARCHAR2(9);
+  L_AC_BRANCH     VARCHAR2(3);
+  L_CHARGE_CLASS  VARCHAR2(10);
+  L_AC_CCY        VARCHAR2(3);
+  L_ACCOUNT_CLASS VARCHAR2(6);
+  L_MSG           VARCHAR2(1000);
+BEGIN
+  BEGIN
+    SELECT CUSTOMER_NUMBER,
+           BRANCH_CODE,
+           CHARGE_CLASS,
+           ACCOUNT_CURRENCY,
+           ACCOUNT_CLASS
+      INTO L_CUST_NO,
+           L_AC_BRANCH,
+           L_CHARGE_CLASS,
+           L_AC_CCY,
+           L_ACCOUNT_CLASS
+      FROM TB_CUSTOMER_DETAILS
+     WHERE ACCOUNT_NUMBER = :NEW.AC_NO
+       AND RECORD_STAT = 'O'
+       AND AUTH_STAT = 'A'
+       AND PROFILE_SOURCE = 'FLEXCUBE';
+  EXCEPTION
+    WHEN OTHERS THEN
+      L_MSG := SQLERRM;
+      INSERT INTO TB_EXCEPTION_LOG_CHARGE
+        (ERROR_OBJECT, ERROR_MSG, AC_NO, ID, CHARGE_DATE)
+      VALUES
+        ('TR_CHG_POST_POPULATE',
+         L_MSG,
+         :NEW.AC_NO,
+         :NEW.ID,
+         :NEW.CHARGE_DATE);
+  END;
+  :NEW.CUST_NO        := L_CUST_NO;
+  :NEW.AC_BRANCH      := L_AC_BRANCH;
+  :NEW.CHARGE_CLASS   := L_CHARGE_CLASS;
+  :NEW.AC_CCY         := L_AC_CCY;
+  :NEW.ACCOUNT_CLASS  := L_ACCOUNT_CLASS;
+  :NEW.JOB_ID := CASE
+                   WHEN :NEW.CHARGE_CLASS IS NULL THEN
+                    NULL
+                   ELSE
+                    :NEW.JOB_ID
+                 END;
+  :NEW.POSTING_STATUS := CASE
+                           WHEN :NEW.CHARGE_CLASS IS NULL THEN
+                            'X'
+                           ELSE
+                            :NEW.POSTING_STATUS
+                         END;
+EXCEPTION
+  WHEN OTHERS THEN
+    L_MSG := SQLERRM;
+    INSERT INTO TB_EXCEPTION_LOG_CHARGE
+      (ERROR_OBJECT, ERROR_MSG, AC_NO, ID, CHARGE_DATE)
+    VALUES
+      ('TR_CHG_POST_POPULATE',
+       'WOT ' || L_MSG,
+       :NEW.AC_NO,
+       :NEW.ID,
+       :NEW.CHARGE_DATE);
+  
+END TR_CHG_POST_POPULATE;
+/
+

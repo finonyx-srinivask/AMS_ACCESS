@@ -1,0 +1,17 @@
+create table TB_ROLE_DETAIL
+(
+  id                       NUMBER(19) not null,
+  has_authorize_permission NUMBER(1) not null,
+  has_copy_permission      NUMBER(1) not null,
+  has_create_permission    NUMBER(1) not null,
+  has_delete_permission    NUMBER(1) not null,
+  has_read_permission      NUMBER(1) not null,
+  has_update_permission    NUMBER(1) not null,
+  is_screen_enabled        NUMBER(1) not null,
+  screen_id                VARCHAR2(255 CHAR) not null,
+  mod_no                   NUMBER(4) not null,
+  version_no               NUMBER(4) not null,
+  role_id                  VARCHAR2(255 CHAR)
+)
+;
+

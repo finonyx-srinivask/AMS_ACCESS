@@ -1,0 +1,15 @@
+create table TB_GROUP_UPLOAD_ERROR
+(
+  group_id       NUMBER,
+  customer_no    VARCHAR2(100),
+  customer_name  VARCHAR2(1000),
+  version_mod_no VARCHAR2(4),
+  file_name      VARCHAR2(1000),
+  err_desc       VARCHAR2(1000),
+  grp_name       VARCHAR2(1000),
+  delete_flag    CHAR(1),
+  maker_dt_stamp TIMESTAMP(6),
+  maker_id       VARCHAR2(255 CHAR)
+)
+;
+

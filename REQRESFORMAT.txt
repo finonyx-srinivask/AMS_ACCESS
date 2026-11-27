@@ -1,0 +1,415 @@
+UAT Weblogic Details:
+URL: http://10.1.7.126:5001/console
+User: weblogic
+Pass: weblogic123
+
+http://10.1.7.126:5002/EMAILTXNALERTSJ2/v1/SMTP1
+http://10.1.7.126:5002/EMAILTXNALERTSJDS2/v1/SMTP1
+
+Updated Weblogic:
+http://172.23.37.65:7001/console
+
+Request Format:
+===============
+    {
+   "MAILID":"bhimeshbadri@gmail.com",
+   "NAME":"CHUKS CHINANU OGUAMA",
+   "TRANTYPE":"Debited",
+   "CURENCY":"NGN",
+   "AMOUNT":"400",
+   "AVLBALANCE":"24.19",
+   "AC_ENTRY_SR_NO":"23164420651",
+   "ACCTNO":"0001700015",
+   "ACCTNO_M":"23164420651",
+   "NARRATION":"Airtime TopUp: 2348130807933",
+   "REFNO":"099MJKL200240BQS",
+   "TRANBRANCH":"014",
+   "TRANDATE":"24-JAN-20",
+   "VALUEDATE":"23-JAN-20",
+   "FILENAME":"EmailAlertTemplate_Client",
+   "ACBRANCH":"014"
+}
+
+Response Format:
+===============
+{
+"status":"Success"
+}
+ 
+
+or
+
+
+{
+"status":"Failure"
+}
+
+http://10.1.7.126:5002/EMAILTXNALERTLTEN2/v1/SMTP1
+http://10.1.7.126:5002/EMAILTXNALERTLTEN1/v1/SMTP1
+{
+   "MAILID":"bhimeshbadri@gmail.com",
+   "NAME":"CHUKS CHINANU OGUAMA",
+   "TRANTYPE":"Debited",
+   "CURENCY":"NGN",
+   "AMOUNT":"100",
+   "AVLBALANCE":"24.19",
+   "AC_ENTRY_SR_NO":"23164420651",
+   "ACCTNO":"0001700015",
+   "ACCTNO_M":"23164420651",
+   "NARRATION":"Airtime TopUp: 2348130807933",
+   "REFNO":"099MJKL200240BQS",
+   "TRANBRANCH":"014",
+   "TRANDATE":"24-JAN-20",
+   "VALUEDATE":"23-JAN-20",
+   "FILENAME":"EmailAlertTemplate_Last10",
+   "ACBRANCH":"014"
+}
+
+Response Format:
+===============
+{
+"status":"Success"
+}
+ 
+
+or
+
+
+{
+"status":"Failure"
+}
+
+
+
+Prod Weblogic Details:
+=====================
+11 managed servers
+1 ms test server 
+1 loadbalncer server
+1 Nelolife Stand alone server
+
+
+
+URL: http://10.111.30.126:7001/console 
+user: weblogic
+pass: weblogic123
+
+http://10.111.30.126:7077/EMAILTXNALERTLTEN1/v1/SMTP1
+http://10.111.30.126:7077/EMAILTXNALERTLTEN2/v1/SMTP1
+
+    {
+   "MAILID":"bhimeshbadri@gmail.com",
+   "NAME":"CHUKS CHINANU OGUAMA",
+   "TRANTYPE":"Debited",
+   "CURENCY":"NGN",
+   "AMOUNT":"100",
+   "AVLBALANCE":"24.19",
+   "AC_ENTRY_SR_NO":"23164420651",
+   "ACCTNO":"0001700015",
+   "ACCTNO_M":"23164420651",
+   "NARRATION":"Airtime TopUp: 2348130807933",
+   "REFNO":"099MJKL200240BQS",
+   "TRANBRANCH":"014",
+   "TRANDATE":"24-JAN-20",
+   "VALUEDATE":"23-JAN-20",
+   "FILENAME":"EmailAlertTemplate_Last10",
+   "ACBRANCH":"014"
+}
+  Response Format:
+===============
+{
+"status":"Success"
+}
+ 
+
+or
+
+
+{
+"status":"Failure"
+}  
+
+http://10.111.30.126:7077/EMAILTXNALERTSJ2/v1/SMTP1
+http://10.111.30.126:7077/EMAILTXNALERTSJDS2/v1/SMTP1
+
+{
+   "MAILID":"bhimeshbadri@gmail.com",
+   "NAME":"CHUKS CHINANU OGUAMA",
+   "TRANTYPE":"Debited",
+   "CURENCY":"NGN",
+   "AMOUNT":"400",
+   "AVLBALANCE":"24.19",
+   "AC_ENTRY_SR_NO":"23164420651",
+   "ACCTNO":"0001700015",
+   "ACCTNO_M":"23164420651",
+   "NARRATION":"Airtime TopUp: 2348130807933",
+   "REFNO":"099MJKL200240BQS",
+   "TRANBRANCH":"014",
+   "TRANDATE":"24-JAN-20",
+   "VALUEDATE":"23-JAN-20",
+   "FILENAME":"EmailAlertTemplate_Client",
+   "ACBRANCH":"014"
+}
+Response Format:
+===============
+{
+"status":"Success"
+}
+ 
+
+or
+
+
+{
+"status":"Failure"
+}
+EMAIL LAST 10 :
+
+only last 10 txns will go to customer
+
+http://10.111.30.126:7099/EMAILLAST10/v1/SMTP1
+{
+   "MAILID":"shanmukh.403@gmail.com",
+   "NAME":"CHUKS CHINANU OGUAMA",
+   "ACCTNO":"0001700015",
+   "FILENAME":"EmailLast10AlertTemplate_Client",
+   "ACBRANCH":"014"
+}
+
+Response Format:
+===============
+{
+"status":"Success"
+}
+ 
+
+or
+
+
+{
+"status":"Failure"
+}
+
+RPT slowness:
+will notify the application support staff when rpt becomes slow.
+
+http://10.111.30.126:7099/EMAILINT/v1/SMTP1
+{
+"MAILID1":"",
+"MAILID2":"",
+"MAILID3":"",
+"MAILID4":"",
+"MAILID5":"",
+"BODY":"HELLO"
+"SUBJECT:"TESTING" 
+}
+
+Response Format:
+===============
+{
+"status":"Success"
+}
+ 
+
+or
+
+
+{
+"status":"Failure"
+}
+
+NEO life:
+
+http://10.111.30.126:7014/NEOLIFE/v1/NotifyPayment
+
+
+REQUEST BODY
+{
+
+"trn_ref_no":"230MJNL007180123",
+"ext_ref_no":"230MJNL007180123",
+"ac_branch":"230",
+
+"ac_no":"0009781760",
+
+"dr_cr":"DEBIT",
+
+"trn_brn":"230",
+
+"trn_ccy":"NGN",
+
+"trn_amt":"45,000.00",
+
+"instrument":"",
+
+"trn_date":"07-JAN-2018",
+
+"value_date":"07-JAN-2018",
+
+"avail_bal":"45,000.00",
+
+"ledger_bal":"45,000.00",
+
+"narrative":"330012121 PAYMENT FOR E-COMPREHENSIVE",
+
+"flex_time":"07-JAN-2018 13:21:15",
+
+"customer_number":"00393001",
+
+"first_name":"JOSEPH",
+
+"middle_name":"OLOIBIRI",
+
+"last_name":"K",
+
+"customer_full_name":"JOSEPH OLOIBIRI K",
+
+"branch_code":"230",
+
+"account_currency":"NGN",
+
+"account_number":"0009781760",
+
+"masked_acc_no":"000****760",
+
+"requestid":" 20191123110745",
+
+"URL":"http://10.111.13.47:7002/externalapi/v1/NotifyPayment"
+
+"AC_ENTRY_SR_NO":"1234567890"
+
+}
+
+
+ESB response:
+
+RESPONSE:
+
+
+{
+    "responsemessage": "Success",
+    "responsecode": "00",
+    "requestid": " 20191123110745",
+    "source": "ACCESSBANK"
+}
+
+our response:
+Response Format:
+===============
+{
+"status":"Success"
+}
+ 
+
+or
+
+
+{
+"status":"Failure"
+}
+
+AMSAPISEA:
+
+URL:
+=====
+https://10.1.7.126:5108/AMSAPI/v1/AMSAlertsSEA
+
+Request Format:
+==============
+{
+"XREF":"AC776366377373",
+"EVENT":"ACO",
+"CUSTOMER_NO":"012345",
+"AC_NO":"1234589876571",
+"SMS_REQD":"Y",
+"EMAIL_REQD":"N",
+"PUSH_REQD":"Y",
+"FLD1":"future extensibility",
+"FLD2":"future extensibility",
+"FLD3":"future extensibility",
+"FLD4":"future extensibility",
+"FLD5":"future extensibility",
+"FLD6":"future extensibility",
+"FLD7":"future extensibility",
+"FLD8":"future extensibility",
+"FLD9":"future extensibility",
+"FLD10":"future extensibility",
+"FLD11":"future extensibility",
+"FLD12":"future extensibility",
+"FLD13":"future extensibility",
+"FLD14":"future extensibility",
+"FLD15":"future extensibility",
+"FLD16":"future extensibility",
+"FLD17":"future extensibility",
+"FLD18":"future extensibility",
+"FLD19":"future extensibility",
+"FLD20":"future extensibility",
+"OTHER":"Y"
+}
+
+Response Format:
+===============
+{
+"XREF":"AC776366377373",
+"STATUS":"Success"
+}
+ 
+
+or
+
+
+{
+"XREF":"AC776366377373",
+"STATUS":"Failure"
+}
+
+
+
+AMSEMAILSEA:
+
+URL:
+=====
+https://10.1.7.126:5108/AMSEMAILSEA/v1/SMTP1
+
+Request Format:
+==============
+{
+"ID":"123345",
+"MAILID":"bhimeshbadri@gmail.com",
+"NAME":"CHUKS CHINANU OGUAMA",
+"SUBJECT":"AMSEMAILSEATEST",
+"FLD1":"future extensibility",
+"FLD2":"future extensibility",
+"FLD3":"future extensibility",
+"FLD4":"future extensibility",
+"FLD5":"future extensibility",
+"FLD6":"future extensibility",
+"FLD7":"future extensibility",
+"FLD8":"future extensibility",
+"FLD9":"future extensibility",
+"FLD10":"future extensibility",
+"FLD11":"future extensibility",
+"FLD12":"future extensibility",
+"FLD13":"future extensibility",
+"FLD14":"future extensibility",
+"FLD15":"future extensibility",
+"FLD16":"future extensibility",
+"FLD17":"future extensibility",
+"FLD18":"future extensibility",
+"FLD19":"future extensibility",
+"FLD20":"future extensibility" 
+}
+
+Response Format:
+===============
+{
+"status":"Success"
+}
+ 
+or
+{
+"status":"Failure"
+}
+
+
+

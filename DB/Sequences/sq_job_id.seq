@@ -1,0 +1,8 @@
+create sequence SQ_JOB_ID
+minvalue 1
+maxvalue 8
+start with 8
+increment by 1
+cache 7
+cycle;
+

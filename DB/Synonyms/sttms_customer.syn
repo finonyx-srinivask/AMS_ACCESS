@@ -1,0 +1,3 @@
+create or replace synonym STTMS_CUSTOMER
+  for STTM_CUSTOMER@FCUBS;
+

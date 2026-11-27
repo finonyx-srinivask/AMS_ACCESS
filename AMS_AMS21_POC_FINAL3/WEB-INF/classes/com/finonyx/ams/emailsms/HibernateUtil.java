@@ -1,0 +1,38 @@
+package com.finonyx.ams.emailsms;
+
+import org.hibernate.cfg.Configuration;
+
+import com.finonyx.log.ApplicationLogger;
+
+import org.hibernate.SessionFactory;
+
+
+	public class HibernateUtil {
+
+    	private static final SessionFactory sessionFactory = buildSessionFactory();
+
+    	private static SessionFactory buildSessionFactory() {
+    		try {
+    			// Create the SessionFactory from hibernate.cfg.xml
+    			return new Configuration().configure().buildSessionFactory();
+    		} catch (Throwable ex) {
+    			// Make sure you log the exception, as it might be swallowed
+    			info("Initial SessionFactory creation failed." + ex.getMessage());
+    			throw new ExceptionInInitializerError(ex);
+    		}
+    	}
+
+    	public static SessionFactory getSessionFactory() {
+    		return sessionFactory;
+    	}
+
+    	public static void shutdown() {
+    		// Close caches and connection pools
+    		getSessionFactory().close();
+    	}
+
+    	private static void info(String line) {
+
+	    	ApplicationLogger.log.info("INFO->" + line);
+	   }
+    	}

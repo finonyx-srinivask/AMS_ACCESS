@@ -1,0 +1,30 @@
+create table TB_MESSAGE_MAINT_HIST
+(
+  tbl_id            VARCHAR2(30) not null,
+  operation         VARCHAR2(15) not null,
+  description       VARCHAR2(100),
+  sms_message       VARCHAR2(4000),
+  maker_id          VARCHAR2(30),
+  maker_dt_stamp    DATE,
+  checker_id        VARCHAR2(30),
+  checker_dt_stamp  DATE,
+  auth_stat         VARCHAR2(1),
+  record_stat       VARCHAR2(1),
+  version_no        NUMBER(4) not null,
+  lang_code         VARCHAR2(16) not null,
+  mod_no            NUMBER(4) not null,
+  once_auth         VARCHAR2(255) not null,
+  file_name         VARCHAR2(50),
+  id                NUMBER,
+  push_message      VARCHAR2(4000),
+  email_message     VARCHAR2(4000),
+  sms_header        VARCHAR2(20),
+  push_header       VARCHAR2(6),
+  email_header      VARCHAR2(50),
+  show_balance      VARCHAR2(1),
+  external_header   VARCHAR2(6),
+  external_message  CLOB,
+  customer_category VARCHAR2(30)
+)
+;
+

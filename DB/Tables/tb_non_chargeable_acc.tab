@@ -1,0 +1,6 @@
+create table TB_NON_CHARGEABLE_ACC
+(
+  account_no VARCHAR2(30)
+)
+;
+

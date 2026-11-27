@@ -1,0 +1,9 @@
+create table TB_EXCEPTION_LOG_ARCHIVAL
+(
+  object_name VARCHAR2(50),
+  table_name  VARCHAR2(50),
+  error_msg   VARCHAR2(4000),
+  date_time   DATE default SYSDATE
+)
+;
+

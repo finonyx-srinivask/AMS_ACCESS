@@ -1,0 +1,25 @@
+create table TB_PROMOTIONS
+(
+  group_name          VARCHAR2(50) not null,
+  msg_descp           CLOB,
+  sms_descp           VARCHAR2(4000),
+  sms_alert           VARCHAR2(1),
+  email_alert         VARCHAR2(1),
+  checker_dt_stamp    DATE,
+  maker_dt_stamp      DATE,
+  auth_stat           VARCHAR2(1),
+  maker_id            VARCHAR2(30),
+  branch_code         VARCHAR2(3),
+  promo_id            VARCHAR2(500),
+  once_auth           VARCHAR2(1),
+  subject             VARCHAR2(100),
+  push_alert          CHAR(1),
+  account_class_group CHAR(1),
+  mod_no              NUMBER(4),
+  version_no          NUMBER(4),
+  original_id         VARCHAR2(500),
+  app_desc            VARCHAR2(1000),
+  checker_id          VARCHAR2(30)
+)
+;
+

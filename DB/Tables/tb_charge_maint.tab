@@ -1,0 +1,37 @@
+create table TB_CHARGE_MAINT
+(
+  charge_class       VARCHAR2(20 CHAR) not null,
+  charge_class_desc  VARCHAR2(100 CHAR),
+  charge_type        CHAR(1 CHAR),
+  free_notifications NUMBER,
+  slab_val1          NUMBER,
+  slab_chg1          NUMBER,
+  slab_val2          NUMBER,
+  slab_chg2          NUMBER,
+  slab_val3          NUMBER,
+  slab_chg3          NUMBER,
+  slab_val4          NUMBER,
+  slab_chg4          NUMBER,
+  slab_val5          NUMBER,
+  slab_chg5          NUMBER,
+  currency           VARCHAR2(3 CHAR) not null,
+  version            NUMBER not null,
+  mod_no             NUMBER not null,
+  once_auth          CHAR(1),
+  auth_stat          CHAR(1),
+  record_stat        CHAR(1),
+  maker_id           VARCHAR2(20),
+  maker_dt_stamp     DATE,
+  checker_id         VARCHAR2(20),
+  checker_dt_stamp   DATE,
+  id                 NUMBER,
+  charge_frequency   CHAR(1),
+  sms_alert          CHAR(1),
+  email_alert        CHAR(1),
+  app_alert          CHAR(1),
+  fee_or_per_txn     CHAR(1),
+  msg_source         VARCHAR2(10),
+  account_class      VARCHAR2(6)
+)
+;
+

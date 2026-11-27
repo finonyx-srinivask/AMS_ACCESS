@@ -1,0 +1,3 @@
+create or replace synonym STTMS_CUST_ACCOUNT
+  for STTM_CUST_ACCOUNT@FCUBS;
+

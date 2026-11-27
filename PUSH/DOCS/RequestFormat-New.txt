@@ -1,0 +1,90 @@
+
+PUSH API Actual Request and Response
+--------------------------------------------
+
+https://api.dev.accessbankplc.com/pnTransactionAlert/v1/SendAlert - POST
+
+ Header
+
+* Subscription-key: 2ee4678bbb4b4b768cabcec815eac3d5
+
+ Request
+
+{
+
+  "appId": "USSD",
+
+  "title": "Credit Alert",
+
+  "accountNumber": "0810303458",
+
+  "narration": "xxxxx xxxx xxxxxx",
+
+  "transactionAmount": 100000,
+
+  "availableBalance": 100000,
+
+  "totalBalance": 100000,
+
+  "paymentReference": "xxxxxx-xxxx-xxxxxx-xxxxxxx",
+
+  "transactionTime": "yyyy-mm-dd HH:MM:ss"
+
+}
+
+Response
+
+{
+
+  "timestamp": "2023-11-23T14:49:14.2286908+00:00",
+
+  "status": true,
+
+  "message": "Message received",
+
+  "data": "Message has been queued!"
+
+}
+
+
+PUSH API REQ AND RES
+-----------------
+
+http://10.1.7.126:7003/PUSHTXNIF/v1/PUSH
+ 
+Request
+----------
+
+{
+
+   "ID" : 1234
+ 
+  "appId": "USSD",
+ 
+  "title": "Credit Alert",
+ 
+  "accountNumber": "0810303458",
+ 
+  "narration": "xxxxx xxxx xxxxxx",
+ 
+  "transactionAmount": 100000,
+ 
+  "availableBalance": 100000,
+ 
+  "totalBalance": 100000,
+ 
+  "paymentReference": "xxxxxx-xxxx-xxxxxx-xxxxxxx",
+ 
+  "transactionTime": "yyyy-mm-dd HH:MM:ss"
+ 
+}
+
+
+Response Format:
+===============
+{
+"status":"Success"
+}
+ 
+
+

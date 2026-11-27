@@ -1,0 +1,41 @@
+create table TB_USER_DETAILS
+(
+  id                    NUMBER,
+  user_id               VARCHAR2(30) not null,
+  name                  VARCHAR2(50),
+  user_password         VARCHAR2(250),
+  user_email            VARCHAR2(50),
+  mobile_no             VARCHAR2(50),
+  telephone_no          VARCHAR2(50),
+  user_type             VARCHAR2(1),
+  user_status           VARCHAR2(1),
+  user_role             VARCHAR2(100),
+  created_date          DATE,
+  last_login_date       DATE,
+  status_changed_on     DATE,
+  pwd_changed_on        DATE,
+  force_pwd_change      VARCHAR2(1),
+  consecutive_wrong_pwd NUMBER(3),
+  cumulative_wrong_pwd  NUMBER(3),
+  user_language         VARCHAR2(3),
+  auth_stat             VARCHAR2(1),
+  checker_id            VARCHAR2(30),
+  checker_dt_stamp      DATE,
+  maker_id              VARCHAR2(30),
+  maker_dt_stamp        DATE,
+  version_no            NUMBER(4) not null,
+  mod_no                NUMBER(4) not null,
+  once_auth             VARCHAR2(1),
+  record_stat           VARCHAR2(1),
+  disabled_reason       VARCHAR2(1000),
+  address               VARCHAR2(1000),
+  city                  VARCHAR2(20),
+  zipcode               VARCHAR2(20),
+  home_branch           VARCHAR2(255 CHAR),
+  auto_auth             CHAR(1),
+  all_branch_access     CHAR(1)
+)
+;
+alter table TB_USER_DETAILS
+  add constraint UK_USER_DTLS unique (USER_ID, AUTH_STAT);
+

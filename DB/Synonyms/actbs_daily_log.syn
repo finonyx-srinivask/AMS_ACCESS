@@ -1,0 +1,3 @@
+create or replace synonym ACTBS_DAILY_LOG
+  for ACTB_DAILY_LOG@FCUBS;
+

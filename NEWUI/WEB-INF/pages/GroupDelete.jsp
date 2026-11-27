@@ -1,0 +1,1205 @@
+<%@ page language="java" contentType="text/html; charset=utf-8"
+	pageEncoding="utf-8"%>
+<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@ page import="javax.servlet.http.HttpSession"%>
+<%
+if(session.getAttribute("user_id")==null)
+{
+	response.sendRedirect("login.jsp");
+}
+ %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+<link rel="icon" href="images/logo.png" type="image/png" size="16x16">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.2/jquery.min.js"></script>
+	
+
+	<title>Alert Management System</title>
+	
+	<link href="css/modern.css" rel="stylesheet">  
+	
+	<script src="js/settings.js"></script>
+ 
+ <script src="js/app.js"></script> 
+	
+	<!-- Custom CSS -->
+ <link href="css/style.css" rel='stylesheet' type='text/css' />
+ 
+
+	
+	<!-- END SETTINGS -->
+	
+	<style>
+
+ .form-group {
+   margin-bottom: 2px;
+}
+/* th {
+    padding: 15px;
+    text-align:center;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.42857143;
+/*     white-space: nowrap; */
+/*     word-wrap: break-word;
+} */
+
+/* .wrap {
+	min-width: 100%;
+	-webkit-box-sizing:border-box;
+}
+
+.wrap table {
+	min-width: 100%;
+	table-layout: fixed;
+	-webkit-box-sizing:border-box;
+} */
+ /* table tbody tr td { */
+	/*  padding: 2px;  */
+/* 	border: 1px solid #aaa;
+	word-wrap: break-word;
+	align : right;
+} */
+/* .inner_table table tr td {
+    padding-left: 2px;
+	border: 1px solid black;
+	-webkit-box-sizing:border-box;
+	word-wrap: break-word;
+	text-align : center;
+}
+.inner_table1 table tr td {
+    padding-left: 2px;
+	border: 1px solid black;
+	word-wrap: break-word;
+	text-align : center;
+}
+.inner_table {
+	min-width: 100%;
+	height: 192px;
+	-webkit-box-sizing:border-box;
+	 overflow-y: auto;
+	 overflow-x:scroll;
+
+}
+	.wrap1 {
+	min-width:100% ;
+}
+
+.wrap1 table {
+	min-width:100% ;
+	table-layout: fixed;
+}
+	.inner_table1 {
+	min-width:100% ;
+	height: 192px;
+	overflow-x: scroll;
+	overflow-y:auto;
+}	 */
+</style>
+<script type="text/javascript">
+$(document).ready(function() {
+
+	  $(window).keydown(function(event){
+	    if(event.keyCode == 13) {
+	      event.preventDefault();
+	      return false;
+	    }
+	  });
+	});
+</script>
+<script type="text/javascript">
+$(document).ready(function(){
+
+
+	var grouptype=document.getElementById('grouptype').value;
+	if(grouptype=='P')
+		{
+		document.getElementById('cust_pros').value="P";
+
+		}
+	else
+	{
+		document.getElementById('cust_pros').value="C";
+	}
+
+
+	document.getElementById('cust_pros').disabled=true;
+
+
+	/* $.post('BranchCode', {
+
+	}, function(response) {
+
+	var select = $('#Src_Brn_Code');
+
+	select.find('option').remove();
+
+	$('<option>').val("").text("Select The Branch Code").appendTo(select);
+	$.each(response, function(index, value) {
+	 $('<option>').text(value).appendTo(select);
+	});
+
+	}); */
+
+	/* $("#inputgroupid").keyup(function(){
+		var gid = document.getElementById('inputgroupid').value;
+		 $.post('groupid', {
+			   groupid:gid
+	       }, function(response) {
+	    	   response.forEach(function(data) {
+		    	  document.getElementById("availgroup").value = data.group_name;
+	    	   });
+		       });
+	}); */
+ 	$('#Search_button').click(function(){
+		var num=document.getElementById('Src_Brn_Code').value;
+		var num1=document.getElementById('Src_Cust_Num').value;
+		   $.get('brancode', {
+			   branchcode:num,
+			   custid:num1
+	       }, function(response) {
+	    	   var select = $('#mapping');
+	    	   	  select.find('tr td').remove();
+	    	   if(response=="")
+	    	   {
+	    		   document.getElementById('mapped').value ="No Data Available";
+	    		   document.getElementById('load').style.display ="none";
+		    	   document.getElementById('ajax').style.display ="none";
+		    	   document.getElementById('ajaxerror').style.display ="block";
+	    	   }
+
+		       response.forEach(function(data) {
+		    	   document.getElementById('load').style.display ="none";
+		    	   document.getElementById('ajax').style.display ="block";
+		    	   document.getElementById('ajaxerror').style.display ="none";
+				 var new_row =
+					"<tr><td style='width:25%;'><input class='firstName'  name='firstName' type='number'  value='"+data.CUSTOMER_NUMBER+"' id='firstName' style='padding-left:5px;width:100%;' readonly></td><td style='width:75%;'><input name='firstName1' type='text' value='"+data.CUSTOMER_NAME+"'  id='firstName1' class='firstName1' style='padding-left:5px;width:100%;' readonly /></td></tr>";
+					$("#mapping").append(new_row);
+
+		    	   });
+		       });
+
+	 });
+});
+$(document).ready(function(){
+	 $('#back').click(function(){
+
+
+	  		window.location="GroupCreation?";
+	  	 });
+	document.getElementById('ajaxerror').style.display ="none";
+	var return_back = document.getElementById("Fetch").value;
+	 var comp_val4="Fetch";
+	   var p2=document.getElementById("del").value;
+	   var p5=document.getElementById("previous_c").value;
+	   var p6=document.getElementById("next_c").value;
+	   var p7=document.getElementById("latest_c").value;
+	   var p8=document.getElementById("initial_c").value;
+	   var p9=document.getElementById("id").value;
+	   $("#delete2").hide();
+		 if(p2==1)
+		 {
+
+		 $("#delete2").show();
+		 }
+	   $('#previous').click(function(){
+			window.location="GroupDeleteFetch?id="+p5;
+
+		 });
+		 $('#next').click(function(){
+			window.location="GroupDeleteFetch?id="+p6;
+
+		 });
+		 $('#Last').click(function(){
+			window.location="GroupDeleteFetch?id="+p7;
+
+		 });
+		 $('#First').click(function(){
+			window.location="GroupDeleteFetch?id="+p8;
+
+		 });
+	 if(return_back == comp_val4){
+		  if(p5!=''){
+			   $("#previous").removeAttr("disabled")
+			    $("#First").removeAttr("disabled")
+		  }
+			    else{
+			    	 $("#previous").attr('disabled','disabled');
+    			    $("#First").attr('disabled','disabled');
+			    }
+	if(p6!=''){
+		$("#next").removeAttr("disabled")
+	   $("#Last").removeAttr("disabled")
+		   }else{
+			   $("#next").attr('disabled','disabled');
+			   $("#Last").attr('disabled','disabled');
+		   }
+	if(p7!=''){
+		if(p7==p9){
+			 $("#Last").attr('disabled','disabled');
+			 $("#next").attr('disabled','disabled');
+
+		}else{
+			$("#next").removeAttr("disabled")
+		   $("#Last").removeAttr("disabled")
+		}
+		   }else{
+			   $("#next").attr('disabled','disabled');
+			   $("#Last").attr('disabled','disabled');
+		   }
+	 $("#back").show();
+ 	 $("#form5").show();
+
+ 	document.getElementById("newrow").disabled = true;
+ 	document.getElementById("deleterow").disabled = true;
+	document.getElementById("inputgroupid").disabled = true;
+	document.getElementById("record_stat").disabled = true;
+
+
+
+	    	document.getElementById('lov').style.display = "none";
+	    	  var size=document.getElementById("size").value;
+			   var map=document.getElementById("list6").value;
+			   document.getElementById("sAll").disabled = true;
+
+			   if(map=="")
+				   {
+				   document.getElementById('cust').style.display ="none";
+					 document.getElementById('pros').style.display ="block";
+				   }
+			   else
+				   {
+			 var ib=[];
+
+			   ib = map.split("  ");
+
+
+			   var  idsAll_int=1;
+				 for(y = 0; y <ib.length; y=y+2)
+					 {
+				     var idsAll=0;
+				 idsAll=idsAll_int;
+				 if(ib[y+1] == 'null')
+					{
+					 var new_row="<tr><td style='width:10%;text-align:center;'><div class=''><div class='col-sm-12' style='padding-top:7px;'><input name='ipaddr' type='checkbox' value='checkbox'  id='chk"+idsAll+"'/></div></div></td><td ><div class='row form-group'><div class='col-sm-11 col-xs-10'><input name='Cust_number' class = 'InnerTable form-control' type='text'  id='Cust_number"+idsAll+"'  value='"+ib[y]+"' name='"+"Trans_code_name"+"' required readonly/></div><div class='col-sm-1 col-xs-2 LoVicon' style='margin-left:-25px;'><a style='display:inline-block;padding-top:2px;' class='lov_Data_OFS' ><img src='images/Lov.gif' width='22px' id="+idsAll+" onclick='GetId(this.id);'></img></a></div</div></td><td ><div class='row form-group'><div class='col-sm-12'><input name='Cust_name' class = 'InnerTable form-control' type='text' value='' id='Cust_name"+idsAll+"'   required readonly/></div</div></td></tr>";
+					}else
+						{
+						var new_row="<tr><td style='width:10%;text-align:center;'><div class=''><div class='col-sm-12' style='padding-top:7px;'><input name='ipaddr' type='checkbox' value='checkbox'  id='chk"+idsAll+"'/></div></div></td><td ><div class='row form-group'><div class='col-sm-11 col-xs-10'><input name='Cust_number' class = 'InnerTable form-control' type='text'  id='Cust_number"+idsAll+"'  value='"+ib[y]+"' name='"+"Trans_code_name"+"' required readonly/></div><div class='col-sm-1 col-xs-2 LoVicon' style='margin-left:-25px;'><a style='display:inline-block;padding-top:2px;' class='lov_Data_OFS' ><img src='images/Lov.gif' width='22px' id="+idsAll+" onclick='GetId(this.id);'></img></a></div</div></td><td ><div class='row form-group'><div class='col-sm-12'><input name='Cust_name' class = 'InnerTable form-control' type='text' value='"+ib[y+1]+"' id='Cust_name"+idsAll+"'   required readonly/></div</div></td></tr>";
+						}
+
+			     	$("#dynamic ").append(new_row);
+			     	 var lo = "#"+idsAll;
+					 $(lo).hide();
+					 document.getElementById(idsAll).disabled=true;
+					 document.getElementById("chk"+idsAll).disabled = true;
+			      	idsAll_int++;
+
+					 }
+				   }
+
+			   /*prospects related coding  */
+
+			   var size=document.getElementById("sizep").value;
+			   var map1=document.getElementById("list7").value;
+			   document.getElementById("sAll_pros").disabled = true;
+
+			   if(map1=="")
+			   {
+				 //  alert("map1 null");
+				   document.getElementById('cust').style.display ="block";
+					 document.getElementById('pros').style.display ="none";
+			   }
+		   else
+			   {
+		 var ib=[];
+
+		   ib = map1.split("  ");
+
+	//alert("else loop");
+		   var  idsAll_int=1;
+			 for(y = 0; y <ib.length; y=y+2)
+				 {
+			     var idsAll=0;
+			 idsAll=idsAll_int;
+
+			 if(ib[y+1] == 'null')
+				{
+			 var new_row="<tr><td style='width:10%;text-align:center;'><div class=''><div class='col-sm-12' style='padding-top:7px;'><input name='ipaddr' type='checkbox' value='checkbox'  id='chk"+idsAll+"' /></div></div></td><td ><div class='row form-group'><div class='col-sm-11 col-xs-10'><input name='Pros_number' class = 'InnerTable form-control' type='text' id='Pros_number"+idsAll+"'  value='"+ib[y]+"' name='"+"Trans_code_name"+"' required readonly/></div><div class='col-sm-1 col-xs-2 LoVicon' style='margin-left:-25px;'><a style='display:inline-block;padding-top:2px;' class='lov_Data_OFS' ><img src='images/Lov.gif' width='22px' id="+idsAll+" onclick='GetId_pros(this.id);'></img></a></div</div></td><td ><div class='row form-group'><div class='col-sm-12'><input name='Pros_name' class = 'InnerTable form-control' type='text' value='' id='Pros_name"+idsAll+"'   required readonly/></div</div></td></tr>";
+				}
+			 else
+				 {
+				 var new_row="<tr><td style='width:10%;text-align:center;'><div class=''><div class='col-sm-12' style='padding-top:7px;'><input name='ipaddr' type='checkbox' value='checkbox'  id='chk"+idsAll+"' /></div></div></td><td ><div class='row form-group'><div class='col-sm-11 col-xs-10'><input name='Pros_number' class = 'InnerTable form-control' type='text' id='Pros_number"+idsAll+"'  value='"+ib[y]+"' name='"+"Trans_code_name"+"' required readonly/></div><div class='col-sm-1 col-xs-2 LoVicon' style='margin-left:-25px;'><a style='display:inline-block;padding-top:2px;' class='lov_Data_OFS' ><img src='images/Lov.gif' width='22px' id="+idsAll+" onclick='GetId_pros(this.id);'></img></a></div</div></td><td ><div class='row form-group'><div class='col-sm-12'><input name='Pros_name' class = 'InnerTable form-control' type='text' value='"+ib[y+1]+"' id='Pros_name"+idsAll+"'   required readonly/></div</div></td></tr>";
+				 }
+			 $("#prospects ").append(new_row);
+
+
+			 var l = "#"+idsAll;
+			 $(l).hide();
+
+			 document.getElementById("chk"+idsAll).disabled = true;
+				 document.getElementById(idsAll).disabled= true;
+		      	idsAll_int++;
+
+				 }
+			   }
+
+
+
+				$('#delete2').click(function(){
+
+					$("#back").show();
+					 document.getElementById("inputgroupid").disabled = false;
+					 $("#loaderHidden").fadeTo(200, 1);
+						document.getElementById('loader').style.display = "block";
+						  $("html").addClass("htmlcss");
+				});
+	 }
+
+	 else{
+
+		 $("#lov").hide();
+		 $("#back").hide();
+		 $("#form5").hide();
+		document.getElementById("inputgroupid").disabled = true;
+		document.getElementById("record_stat").disabled = true;
+		document.getElementById("newrow").disabled = true;
+		document.getElementById("deleterow").disabled = true;
+		document.getElementById("sAll").disabled = true;
+		document.getElementById("sAll_pros").disabled = true;
+		document.getElementById('ajaxerror').style.display ="none";
+		document.getElementById('ajax').style.display ="none";
+	 }
+
+});
+
+</script>
+<script type="text/javascript">
+function checkAll(ele) {
+    var checkboxes = document.getElementsByTagName('input');
+    if (ele.checked) {
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].type == 'checkbox') {
+                checkboxes[i].checked = true;
+            }
+        }
+    } else {
+        for (var i = 0; i < checkboxes.length; i++) {
+            console.log(i)
+            if (checkboxes[i].type == 'checkbox') {
+                checkboxes[i].checked = false;
+            }
+        }
+    }
+}
+
+function GetId(obj)
+{
+
+	document.getElementById("idAll").value=obj;
+	 $("#backhidden").fadeTo(200, 1);
+	document.getElementById('abc').style.display = "block";
+	  $("html").addClass("htmlcss");
+	return true;
+
+}
+
+/* prospects---- */
+function GetId_pros(obj)
+{
+	//alert("GetId_pros---");
+	document.getElementById("idAll").value=obj;
+	 $("#backhidden_pros").fadeTo(200, 1);
+	document.getElementById('abc_pros').style.display = "block";
+	//alert("GetId_pros---");
+	$("html").addClass("htmlcss");
+	return true;
+
+}
+function div_close()
+{
+	 document.getElementById('load').style.display ="block";
+	   document.getElementById('ajax').style.display ="none";
+	   document.getElementById('ajaxerror').style.display ="none";
+	   document.getElementById("Src_Cust_Num").value ="";
+	    document.getElementById("Src_Brn_Code").value ="";
+	$("#backhidden").fadeOut(200);
+	document.getElementById('abc').style.display = "none";
+	$("html").removeClass("htmlcss");
+	return true;
+}
+function groupName()
+{
+
+	$("#backhidden1").fadeTo(200, 1);
+	document.getElementById('abc1').style.display = "block";
+	  $("html").addClass("htmlcss");
+	return true;
+	}
+function div_close1()
+{
+	$("#backhidden1").fadeOut(200);
+	document.getElementById('abc1').style.display = "none";
+	$("html").removeClass("htmlcss");
+	return true;
+}
+function AvoidSpace(event) {
+    var k = event ? event.which : window.event.keyCode;
+    if (k == 32) return false;
+}
+
+</script>
+	
+	
+</head>
+
+<body>
+	<div class="splash active">
+		<div class="splash-icon"></div>
+	</div>
+	
+
+	<div class="wrapper">
+		<nav id="sidebar" class="sidebar">
+		
+	      <a class="sidebar-brand" href="index">
+          <svg>
+            <use xlink:href="#ion-ios-pulse-strong"></use>
+          </svg>
+          Finonyx
+        </a>
+			<div class="sidebar-content">
+				<div class="sidebar-user">
+					<img src="images/avatar.png" class="img-fluid rounded-circle mb-2" alt="Linda Miller" />
+					<div class="font-weight-bold"> Welcome ${username}</div>
+					<small>Last Login:${last_logging}</small>
+				</div>
+
+				<ul class="sidebar-nav">
+					<!-- <li class="sidebar-header">
+						Main
+					</li> -->
+					 <c:choose>
+                        <c:when test="${not empty Sidemenulist}">
+                        <c:forEach var="screen" items="${Sidemenulist}">
+                      <c:if test="${screen.SCREEN_ID == 'CGM' && screen.has_Read_Permission == true}">
+					<li class="sidebar-item ">
+						<a href="#Charg" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Charge</span>
+              </a>
+						<ul id="Charg" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item "><a class="sidebar-link" href="Charge">Details</a></li>
+							<li class="sidebar-item "><a class="sidebar-link" href="Charge_summary">Summary</a></li>
+							
+						</ul>
+					</li>
+					</c:if>
+					 <c:if test="${screen.SCREEN_ID == 'CGS' && screen.has_Read_Permission == true}"> 
+					<li  class="sidebar-item">
+						<a href="#ChargeStatement" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Charge Statement</span>
+              </a>
+						<ul id="ChargeStatement" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item"><a class="sidebar-link" href="ChargeStatement">Statement</a></li>
+							
+						</ul>
+					</li>
+					</c:if>
+					  <c:if test="${screen.SCREEN_ID == 'CPS' && screen.has_Read_Permission == true}">
+					<li class="sidebar-item">
+						<a href="#ProfileSummary" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Profile Summary</span>
+              </a>
+						<ul id="ProfileSummary" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item"><a class="sidebar-link" href="ProfileSummary">Summary</a></li>
+							
+						</ul>
+					</li>
+					</c:if>
+					   <c:if test="${screen.SCREEN_ID == 'CRM' && screen.has_Read_Permission == true}">
+					<li class="sidebar-item">
+						<a href="#Customer" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Default Profile</span>
+              </a>
+						<ul id="Customer" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item"><a class="sidebar-link" href="customermaintenance">Details</a></li>
+							<li class="sidebar-item"><a class="sidebar-link" href="cust_summary">Summary</a></li>
+						</ul>
+					</li>
+					</c:if>
+					  <c:if test="${screen.SCREEN_ID == 'CRMA' && screen.has_Read_Permission == true}">
+					<li class="sidebar-item">
+						<a href="#Customeradd" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Additional Profile</span>
+              </a>
+						<ul id="Customeradd" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item"><a class="sidebar-link" href="customermaintenanceadd">Details</a></li>
+							<li class="sidebar-item"><a class="sidebar-link" href="cust_summaryadd">Summary</a></li>
+						</ul>
+					</li>
+					</c:if>
+					 <c:if test="${screen.SCREEN_ID == 'GPM' && screen.has_Read_Permission == true}">
+					<li class="sidebar-item active">
+						<a  href="#Group" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Group</span>
+              </a>
+						<ul id="Group" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item active"><a class="sidebar-link" href="GroupCreation">Details</a></li>
+							<li class="sidebar-item"><a class="sidebar-link" href="GroupSummary">Summary</a></li>
+						</ul>
+					</li>
+					</c:if>
+					 <c:if test="${screen.SCREEN_ID == 'MSM' && screen.has_Read_Permission == true}">
+					<li class="sidebar-item">
+						<a href="#Message" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Message</span>
+              </a>
+						<ul id="Message" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item"><a class="sidebar-link" href="messagemaintenance">Details</a></li>
+							<li class="sidebar-item"><a class="sidebar-link" href="message_summary">Summary</a></li>
+						</ul>
+					</li>
+					</c:if>
+					<c:if test="${screen.SCREEN_ID == 'PMT' && screen.has_Read_Permission == true}">
+					<li class="sidebar-item">
+						<a href="#Promotions" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Promotions</span>
+              </a>
+						<ul id="Promotions" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item"><a class="sidebar-link" href="promotions">Details</a></li>
+							<li class="sidebar-item"><a class="sidebar-link" href="promotion_summary">Summary</a></li>
+						</ul>
+					</li>
+					</c:if>
+					<c:if test="${screen.SCREEN_ID == 'PRS' && screen.has_Read_Permission == true}">
+					<li class="sidebar-item">
+						<a href="#NonCustomers" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Prospects</span>
+              </a>
+						<ul id="NonCustomers" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item"><a class="sidebar-link" href="noncustomers">Details</a></li>
+							<li class="sidebar-item"><a class="sidebar-link" href="noncustomer_summary">Summary</a></li>
+						</ul>
+					</li>
+					</c:if>
+					  <c:if test="${screen.SCREEN_ID == 'RLM' && screen.has_Read_Permission == true}">
+					<li class="sidebar-item">
+						<a href="#Role" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Role</span>
+              </a>
+						<ul id="Role" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item"><a class="sidebar-link" href="Roles">Details</a></li>
+							<li class="sidebar-item"><a class="sidebar-link" href="summary">Summary</a></li>
+						</ul>
+					</li>
+					</c:if>
+					  <c:if test="${screen.SCREEN_ID == 'URM' && screen.has_Read_Permission == true}">
+					<li class="sidebar-item">
+						<a href="#user" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">User</span>
+              </a>
+						<ul id="user" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item"><a class="sidebar-link" href="user_creation">Details</a></li>
+							<li class="sidebar-item"><a class="sidebar-link" href="user_summary">Summary</a></li>
+						</ul>
+					</li>
+					</c:if>
+					 <c:if test="${screen.SCREEN_ID == 'UPD' && screen.has_Read_Permission == true}">
+					<li class="sidebar-item">
+						<a href="#Uploads" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Uploads</span>
+              </a>
+						<ul id="Uploads" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+							<li class="sidebar-item"><a class="sidebar-link" href="uploads">Details</a></li>
+							<li class="sidebar-item"><a class="sidebar-link" href="uploadserror">Summary</a></li>
+						</ul>
+					</li>
+					</c:if>
+					
+					</c:forEach>
+					</c:when>
+					</c:choose>
+
+					<!-- <li class="sidebar-header">
+						Extras
+					</li> -->
+					 <c:choose>
+                        <c:when test="${not empty Sidemenulist}">
+                        
+					<li class="sidebar-item">
+						<a href="#Others" data-toggle="collapse" class="sidebar-link collapsed">
+                <i class="align-middle mr-2 fas fa-fw fa-sign-in-alt"></i> <span class="align-middle">Others</span>
+              </a>
+						<ul id="Others" class="sidebar-dropdown list-unstyled collapse " data-parent="#sidebar">
+						<c:forEach var="screen" items="${Sidemenulist}">
+						 <c:if test="${screen.SCREEN_ID == 'CPD' && screen.has_Read_Permission == true}">
+							<li class="sidebar-item"><a class="sidebar-link" href="changepassword">Change Password</a></li>
+							</c:if>
+							  <c:if test="${screen.SCREEN_ID == 'TMN' && screen.has_Read_Permission == true}">
+							<li class="sidebar-item"><a class="sidebar-link" href="session_terminatn">Terminate User</a></li>
+							</c:if>
+							  <c:if test="${screen.SCREEN_ID == 'ADT' && screen.has_Read_Permission == true}">
+							<li class="sidebar-item"><a class="sidebar-link" href="AuditScreen">Application Audit</a></li>
+							</c:if>
+							 <c:if test="${screen.SCREEN_ID == 'JOB' && screen.has_Read_Permission == true}">
+							 <li class="sidebar-item"><a class="sidebar-link" href="Jobs">Jobs</a></li>
+							 </c:if>
+							  <c:if test="${screen.SCREEN_ID == 'STA' && screen.has_Read_Permission == true}">
+							  <li class="sidebar-item"><a class="sidebar-link" href="Stats">Status</a></li>
+							  </c:if>
+							  </c:forEach>
+						</ul>
+						
+					</li>
+					</c:when>
+					</c:choose>
+					
+					
+				</ul>
+			</div>
+			 
+					</nav>
+		<div class="main">
+			<nav class="navbar navbar-expand navbar-theme" style="height:64px;">
+			
+			<div class="navbar-collapse collapse">
+					<ul class="navbar-nav ml-auto">
+						
+							<li class="nav-item dropdown ml-lg-2">
+							<a class="nav-link dropdown-toggle position-relative" href="#" id="userDropdown" data-toggle="dropdown">
+                <i class="align-middle fas fa-cog"></i>
+              </a>
+							<div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+								
+								 <c:set var="contextPath" value="${pageContext.request.contextPath}"/>
+								<a class="dropdown-item" href="${contextPath}/account/logout"><i class="align-middle mr-1 fas fa-fw fa-arrow-alt-circle-right"></i> Sign out</a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			
+			</nav>
+			<main class="content">
+				<div class="container-fluid">
+				
+				
+
+					<div class="header">
+						<h1 class="header-title">
+							Group Details
+						</h1>
+						<nav aria-label="breadcrumb">
+							<ol class="breadcrumb">
+								<li class="breadcrumb-item"><a href="#">Group</a></li>
+								<li class="breadcrumb-item active" aria-current="page">Group Details</li>
+							</ol>
+						</nav>
+					</div>
+					<div class="row">
+						<div class="col-12 col-xl-12">
+							<div class="card">
+								<div class="card-header">
+									<h5 class="card-title">Group Details</h5>
+									
+								</div>
+								
+								<div class="card-body">
+								
+							<form  method="post" action="GroupDelete" >
+								
+								<input type="hidden" class="form-control" id="previous_c" value="${previous}" name="previous_c">
+	  <input type="hidden" class="form-control" id="next_c" value="${next}" name="next_c">
+	   <input type="hidden" class="form-control" id="latest_c" value="${latest_id}" name="previous_c">
+	  <input type="hidden" class="form-control" id="initial_c" value="${initial_id}" name="next_c">
+	  <input type="hidden" class="form-control" id="searched_id" value="${searched_id}" name="searched_id">
+	  <input type="hidden" id="id" name="id" value="${id}">
+	   <input type="hidden" class="form-control" id="del" value="${del}" name="del">
+ <input type="hidden" id="Fetch" value="${Fetch}">
+<input type="hidden" class="form-control"  name="list6"  id="list6"  value="${list6}">
+    <input type="hidden" class="form-control"  name="size"  id="size"  value="${size}">
+     <input type="hidden" class="form-control"  name="sizep"  id="sizep"  value="${sizep}">
+     <input type="hidden" class="form-control"  name="list7"  id="list7"  value="${list7}">
+     <input type="hidden" class="form-control"  name="modify1"  id="modify1">
+<input type="hidden" id="Fetch5" value="${Fetch5}">
+ <input type="hidden" id="vmno" name="vmno" value="${vmno}">
+   <input type="hidden" class="form-control" id="groupid1" name="groupid1"  value="${groupid}" >
+ <input type="hidden" id="grouptype" name="grouptype" value="${grouptype}">
+								
+								 <div class="row">
+					
+								  <button type="button"  id="back"   name="action" class="btn btn-primary"  value = "Back" style="margin-left:10px;" >Cancel</button>
+ <button type="submit"  id="delete2"   name="action" class="btn btn-primary"  value="Delete" style="margin-left:10px;">Delete</button>
+<label style="color:green;padding-top:7px;" id="success" class="control-label">&nbsp;${success}</label>
+<label style="color:red;padding-top:7px;" class="control-label">&nbsp;${error}</label>
+ </div>
+						
+									 		<br>
+									<div class="row">
+									<div class="col-sm-3 col-xs-12">
+										<div class="form-group">
+											<label class="form-label">Group Name</label><label style="color: red;padding-left:10px;">*</label>
+											
+											<input type="text" class="form-control" id="inputgroupid" name="groupid"  value="${groupid}" onkeyup="this.value = this.value.toUpperCase();" onkeypress="return AvoidSpace(event);"> 
+												
+											
+											
+				                     	</div>				
+										</div>
+										  <div class="col-sm-1 col-xs-2" style="">
+	                 <a style="display:inline-block;padding-top:30px;margin-left:-20px;" id="lov" class="lov_Data1" ><img src="images/Lov.gif" width="22px" onclick="groupName()" ></img></a>
+	                  </div>
+										
+										
+										<div class="col-sm-3 col-xs-12">
+										<div class="form-group">
+											 <c:choose>
+   <c:when test="${RecorStat=='C'}">
+
+ <label class=" control-label ">Record Status </label>
+
+ 
+ <select class="form-control" name="record_Stat" id="record_stat" required>
+ <option value="C" selected>Close</option>
+ <option value="O" >Open</option>
+
+
+</select>
+
+
+
+   </c:when>
+     <c:when test="${RecorStat=='O'}">
+
+ <label class=" control-label ">Record Status </label>
+
+ 
+ <select class="form-control" name="record_Stat" id="record_stat" required>
+ <option value="O" selected >Open</option>
+<option value="C" >Close</option>
+
+</select>
+ 
+
+   </c:when>
+   <c:otherwise>
+
+ <label class=" control-label">Record Status </label>
+
+ 
+ <select class="form-control" name="record_Stat" id="record_stat" required>
+ <option value="O"  >Open</option>
+
+
+</select>
+
+
+
+   </c:otherwise>
+</c:choose>											
+										</div>
+										</div>
+										 <div class="col-sm-1 col-xs-2 LoVicon" style="">
+										 </div>
+										
+										<div class="col-sm-3 col-xs-12">
+										<div class="form-group">
+											<label class="form-label">Customer/Prospect</label><label style="color: red;padding-left:10px;">*</label>
+											
+											  <select class="form-control" name="cust_pros" id="cust_pros">
+                                               <option value="" selected >Select</option>
+                                                  <option value="C" >Customer</option>
+                                              <option value="P" >Prospect</option>
+
+                                               </select>
+											
+											
+										</div>
+										</div>
+																			
+										</div>
+										
+										<br>
+										
+										 <div class="row form-group">
+											<input type="hidden" class="" id="idsAll" name="idsAll">
+   	  	<input type="hidden" class="" id="idAll" name="idAll" >
+   	<input type="hidden" class="" id="idsFile" value="0" >
+
+    	<button type="button" class="add-row btn btn-primary"  id="newrow" value="addrow" style="margin-left:10px;" >Add Row</button>
+    	<button type="button"  id="deleterow" class="delete-row btn btn-primary" style="margin-left:10px;">Delete Row</button>
+    
+  </div>
+  
+  <div id="cust" class="table-responsive" >
+
+    	 <table id="dynamic"  width="100%"  class=" table table-bordered col-md-12"  cellspacing="0" border=2>
+    	 <thead>
+      <tr style="background-color: #336BBD; color: #ffffff;text-align: center;" >
+            <th style="width:10%;"><input type="checkbox" id ="sAll" onchange="checkAll(this)" name="chk[]"/></th>
+                <th >Customer Number</th>
+                <th >Customer Name</th>
+            </tr>
+            </thead>
+        </table>
+    </div>
+    
+    <div id="pros"  class="table-responsive">
+
+     <table id="prospects"  width="100%"  class=" table table-bordered col-md-12"  cellspacing="0" border=2>
+    	 <thead>
+      <tr style="background-color: #336BBD; color: #ffffff;text-align: center;" >
+            <th style="width:10%;"><input type="checkbox" id ="sAll_pros" onchange="checkAll(this)" name="chk_pros[]"/></th>
+                <th >Prospects Number</th>
+                <th >Prospects Name</th>
+            </tr>
+            </thead>
+        </table>
+        </div>
+        
+        <div id = "backhidden">
+  <div id="abc" >
+
+<div style="background:white;">
+
+<button type="button"  id="close" onclick="div_close()"  name="action" class="btn btn-primary"  value="close" style="background-color:#336BBD;float:right;border-radius:0px;"><i class="fa fa-times" ></i></button>
+<br>
+<div class="row " style="padding-left:50px;">
+<div class="col-sm-4">
+<div class="col-xs-6">
+    <div class="form-group" style="text-align:left;" >
+<label class="col-xs-12">Customer NO</label>
+</div>
+<div class="form-group" >
+<div class="col-xs-12">
+<input type="text" id="Src_Cust_Num" name="Src_Cust_Num" class="form-control" />
+</div>
+</div>
+ 
+</div>
+</div>
+ <div class="col-sm-1">
+ </div>
+<div class="col-sm-4">
+<div class="col-xs-6">
+    <div class="form-group" style="text-align:left;" >
+<label class="col-xs-12">Branch Code </label>
+</div>
+<div class="form-group" >
+<div class="col-xs-12">
+<select  name="Src_Brn_Code" id="Src_Brn_Code" class="form-control">
+ <option value="">Select</option>
+</select>
+</div>
+</div>
+ 
+</div>
+</div>
+ <div class="col-sm-1">
+ </div>
+  
+ <div class="form-group" >
+     <div class="col-xs-12">
+	<input type="button" style="margin-top:45px;" value="Search" id="Search_button"  class="btn btn-primary" name="action" class="form-control">
+	</div>
+	</div>
+	
+</div>
+</div>
+<div class="wrap" style="background-color:white;">
+    <table class="head"  width="100%" class=" table table-responsive" cellspacing="0" border=3  style="border-left: 0px solid black;border-right : 0px solid black;">
+
+						<thead>
+					  <tr style="background-color: #336BBD; color: #ffffff;text-align: center;">
+						  <th width="25%" style="padding:5px;"><font color='white'>Customer NO</font></th>
+						  <th  width="75%" style="padding:5px;"><font color='white'>Customer Name</font></th>
+						    </tr>
+						    </thead>
+						    </table>
+	<div class="inner_table" style="background-color:white;">
+	<%-- <div id="load" style="background-color:white;" >
+	<div  id="mapping1">
+        	<table >
+				  <c:forEach var="screen1" items="${Customer}">
+						    <tr>
+						   <td style="width:25%;">
+       <input type='text' class='firstName' value="${screen1.customer_Number}" id="firstName" style="padding-left:5px;width:100%;" readonly />
+
+          </td>
+
+						  			   <td style="width:75%;">
+         <input type='text' class='firstName1' value="${screen1.customer_Name}" id="firstName1" style="padding-left:5px;width:100%;" readonly/>
+
+          </td>
+
+				</tr>
+
+					</c:forEach>
+			</table>
+			</div>
+			</div> --%>
+
+			 <div id="ajax" style="background-color:white;">
+			 <table id="mapping">
+					 </table>
+    </div>
+    <div id="ajaxerror" style="background-color:white;">
+			 <table >
+			 <tr>
+			 <td>
+			 <input type="text"  id="mapped" name="mapped" style="text-align:center;width:100%;color:red;" readonly>
+			 </td>
+			 </tr>
+          </table>
+    </div>
+    </div>
+    </div>
+
+  </div>
+
+  </div>
+  
+  <!--Prospect details  -->
+ 
+ <div id="backhidden_pros">
+  <div id="abc_pros" >
+ <div style="background:white;">
+
+<button type="button"  id="close_pros" onclick="div_close_pros()"  name="action" class="btn btn-primary"  value="close" style="background-color:#336BBD;float:right;border-radius:0px;"><i class="fa fa-times" ></i></button>
+<br>
+<div class="row " style="padding-left:50px;">
+<div class="col-sm-4">
+<div class="col-xs-6">
+    <div class="form-group" style="text-align:left;" >
+<label class="col-xs-12">Prospect NO</label>
+</div>
+<div class="form-group" >
+<div class="col-xs-12">
+<input type="text" id="pros_no" name="pros_no" class="form-control" />
+</div>
+</div>
+ 
+</div>
+</div>
+ <div class="col-sm-1">
+ </div>
+<div class="col-sm-4">
+<div class="col-xs-6">
+    <div class="form-group" style="text-align:left;" >
+<label class="col-xs-12">Prospect name </label>
+</div>
+<div class="form-group" >
+<div class="col-xs-12">
+<input type="text" id="pros_name" name="pros_name" class="form-control" />
+</div>
+</div>
+ 
+</div>
+</div>
+ <div class="col-sm-1">
+ </div>
+  
+ <div class="form-group" >
+     <div class="col-xs-12">
+	<input type="button" style="margin-top:45px;" value="Search" id="Search_button_pros"  class="btn btn-primary" name="action" class="form-control">
+	</div>
+	</div>
+	
+</div>
+
+	</div>
+
+<div class="wrap" style="background-color:white;">
+    <table class="head"  width="100%" class=" table table-responsive" cellspacing="0" border=3  style="border-left: 0px solid black;border-right : 0px solid black;">
+
+						<thead>
+					  <tr style="background-color: #336BBD; color: #ffffff;text-align: center;">
+						  <th width="25%" style="padding:5px;"><font color='white'>Prospect NO</font></th>
+						  <th  width="75%" style="padding:5px;"><font color='white'>Prospect Name</font></th>
+						    </tr>
+						    </thead>
+						    </table>
+	<div class="inner_table" style="background-color:white;">
+	<%-- <div id="load_pros" style="background-color:white;" >
+	<div  id="mapping1_pros">
+        	<table >
+				  <c:forEach var="screen1" items="${prospect}">
+						    <tr>
+						   <td style="width:25%;">
+       <input type='text' class='firstName_pros' value="${screen1.custno}" id="firstName_pros" style="padding-left:5px;width:100%;" readonly />
+
+          </td>
+
+						  			   <td style="width:75%;">
+         <input type='text' class='firstName1_pros' value="${screen1.name}" id="firstName1_pros" style="padding-left:5px;width:100%;" readonly/>
+
+          </td>
+
+				</tr>
+
+					</c:forEach>
+			</table>
+			</div>
+			</div> --%>
+
+			 <div id="ajax_pros" style="background-color:white;">
+			 <table id="mapping_pros">
+					 </table>
+    </div>
+    <div id="ajaxerror_pros" style="background-color:white;">
+			 <table >
+			 <tr>
+			 <td>
+			 <input type="text"  id="mapped_pros" name="mapped_pros" style="text-align:center;width:100%;color:red;" readonly>
+			 </td>
+			 </tr>
+          </table>
+    </div>
+    </div>
+    </div>
+
+  </div>
+  </div>
+  
+  <!-- Group name -->
+  
+  <div id = "backhidden1">
+
+  <div id="abc1" >
+  <div style="background-color:white;">
+  <button type="button"  id="close1" onclick="div_close1()"  name="action" class="btn btn-primary"  value="close" style="background-color:#336BBD;float:right;margin-bottom:0px;"><i class="fa fa-times" ></i></button>
+<div class="wrap1">
+    <table class="head1" class=" table table-bordered table-responsive" cellspacing="0" border=2>
+
+
+					  <tr>
+						  <th style="text-align:center;background-color:#336BBD;color:#ffffff;padding:5px;">Group Names</th>
+
+						    </tr>
+					</table>
+        <div class="inner_table1" id="groupnamefetch">
+
+ <table>
+  <%--  <c:choose>
+ <c:when test="${not empty Group}">
+					 	 <c:forEach var="screen" items="${Group}">
+
+						    <tr >
+						   <td style="text-align:center;">
+        <input type='text' class='GroupName1' value="${screen}" id="GroupName1" style="padding-left:5px;width:100%;" readonly/>
+
+          </td>
+				</tr>
+
+					</c:forEach>
+			</c:when>
+			</c:choose> --%>
+			 </table>
+			 </div>
+			 <div class="inner_table" style="background-color:white;" id="error"  >
+				 <table>
+				 <input type="text"  id="mapped9" name="mapped9" style="text-align:center;width:100%;color:red;" readonly />
+				 </table>
+				 </div>
+			 </div>
+			 </div>
+  </div>
+  </div>
+  
+    <input type="hidden" id="versionno" value="${versionno}" name = "versionno" >
+       <input type="hidden" id="modno" value="${modno}" name = "modno" >
+       <input type="hidden" id="availgroup" value="" name = "availgroup" >
+       <br>
+  
+  	
+									</form>
+									
+									<form id = 'form5' class="form-horizontal" action="GroupDelete" method="post">
+
+   <div  class ="table-responsive " >
+   <table class="table table-bordered col-md-12" width="100%" cellspacing="0" border=2>
+            <thead>
+            <tr style="overflow-x:hidden;background-color:#336BBD;color:white;">
+                <th>Auth Status</th>
+                 <th >Version</th>
+                  <th >Maker</th>
+                  <th >Maker Date Stamp</th>
+                  <th >Checker</th>
+                  <th >Checker Date Stamp</th>
+
+                </tr>
+            </thead>
+            <tbody>
+               <c:choose>
+               <c:when test="${not empty createrid}">
+                <tr >
+                    <td > ${auth_stat} </td>
+                    <td> ${vmno} </td>
+                     <td>${createrid}</td>
+                      <td> ${created_date}</td>
+                    <td> ${Checker}</td>
+                     <td>${authorized_date}</td>
+
+</tr>
+ <tr></tr>
+</c:when>
+<c:otherwise>
+
+ <tr>
+                    <td colspan="6" align = "center" ><b> No data Available </b> </td>
+
+
+</tr>
+
+</c:otherwise>
+</c:choose>
+</tbody>
+</table>
+
+ <tr style="border:none !important;">
+   <td style="width:100%;border:none !important;">
+   
+   <button type="button"  id="First"  name="action" class="btn btn-primary"   value="First" style="margin-left:5px;" ><<</button>
+   <button type="button"  id="previous"  name="action" class="btn btn-primary"   value="previous" ><</button>
+   <button type="button"  id="next"  name="action" class="btn btn-primary" value="next"   >></button>
+   <button type="button"  id="Last"  name="action" class="btn btn-primary"   value="Last" >>></button>
+  </td>
+
+</tr>
+
+    </div>
+	  </form>
+	   
+	   
+									
+								</div>
+							</div>
+						</div>
+						
+						
+					</div>
+
+				</div>
+			</main>
+			
+		</div>
+
+	</div>
+
+	<svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol viewBox="0 0 512 512" id="ion-ios-pulse-strong">
+        <path
+          d="M448 273.001c-21.27 0-39.296 13.999-45.596 32.999h-38.857l-28.361-85.417a15.999 15.999 0 0 0-15.183-10.956c-.112 0-.224 0-.335.004a15.997 15.997 0 0 0-15.049 11.588l-44.484 155.262-52.353-314.108C206.535 54.893 200.333 48 192 48s-13.693 5.776-15.525 13.135L115.496 306H16v31.999h112c7.348 0 13.75-5.003 15.525-12.134l45.368-182.177 51.324 307.94c1.229 7.377 7.397 11.92 14.864 12.344.308.018.614.028.919.028 7.097 0 13.406-3.701 15.381-10.594l49.744-173.617 15.689 47.252A16.001 16.001 0 0 0 352 337.999h51.108C409.973 355.999 427.477 369 448 369c26.511 0 48-22.492 48-49 0-26.509-21.489-46.999-48-46.999z">
+        </path>
+      </symbol>
+    </defs>
+  </svg> 	  	
+	
+
+</body>
+
+</html>

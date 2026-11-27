@@ -1,0 +1,17 @@
+create table TB_PARAM
+(
+  id              NUMBER(10),
+  param_name      VARCHAR2(255) not null,
+  param_value     VARCHAR2(255),
+  maker_dt_stmp   DATE,
+  auth_stat       VARCHAR2(1),
+  maker_id        VARCHAR2(30),
+  checker_id      VARCHAR2(30),
+  version_no      NUMBER(4) not null,
+  mod_no          NUMBER(4),
+  once_auth       VARCHAR2(1),
+  record_stat     VARCHAR2(1),
+  checker_dt_stmp DATE
+)
+;
+

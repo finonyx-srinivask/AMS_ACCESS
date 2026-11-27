@@ -1,0 +1,7 @@
+create table TB_LANGUAGE
+(
+  lang_code VARCHAR2(3) not null,
+  lang_name VARCHAR2(35)
+)
+;
+

@@ -1,0 +1,7 @@
+create table TB_CUSTOMER_CATEGORY
+(
+  category_code VARCHAR2(20),
+  category_desc VARCHAR2(100)
+)
+;
+

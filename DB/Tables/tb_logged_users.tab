@@ -1,0 +1,10 @@
+create table TB_LOGGED_USERS
+(
+  user_id    VARCHAR2(255 CHAR) not null,
+  datestamp  TIMESTAMP(6),
+  session_id VARCHAR2(25)
+)
+;
+alter table TB_LOGGED_USERS
+  add constraint PK_LOGUSR_USRID primary key (USER_ID);
+

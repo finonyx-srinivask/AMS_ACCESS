@@ -1,0 +1,8 @@
+create table TB_EVENT_DETAILS
+(
+  message_group VARCHAR2(30),
+  event         VARCHAR2(30),
+  description   VARCHAR2(50)
+)
+;
+

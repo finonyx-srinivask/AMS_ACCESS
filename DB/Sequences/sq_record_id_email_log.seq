@@ -1,0 +1,7 @@
+create sequence SQ_RECORD_ID_EMAIL_LOG
+minvalue 1
+maxvalue 9999999999999999999999
+start with 14728001
+increment by 1
+cache 500;
+

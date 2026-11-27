@@ -1,0 +1,10 @@
+CREATE OR REPLACE TRIGGER TR_USER_AUDITLOG
+  BEFORE INSERT ON TB_AUDIT_LOG
+  FOR EACH ROW
+BEGIN
+  SELECT sq_record_id.nextval
+    INTO :new.id
+    FROM dual;
+END tr_user_auditlog;
+/
+

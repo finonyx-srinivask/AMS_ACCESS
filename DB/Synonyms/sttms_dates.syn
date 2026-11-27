@@ -1,0 +1,3 @@
+create or replace synonym STTMS_DATES
+  for STTM_DATES@FCUBS;
+
